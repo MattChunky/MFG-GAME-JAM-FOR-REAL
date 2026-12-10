@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://6jxky1v37281"]
+
+[ext_resource type="Script" uid="uid://x0ygjr8wmvmf" path="res://scripts/main.gd" id="1_fjrpr"]
+[ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="2_7muh6"]
+[ext_resource type="Texture2D" uid="uid://dvpgyfe2s4ohd" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182829.png" id="3_7muh6"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="3_f6l66"]
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="4_7muh6"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="5_dun70"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="5_h7y7e"]
+[ext_resource type="Texture2D" uid="uid://dq48rfgh4htbs" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182254.png" id="5_yym4i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_do80i"]
+shader = ExtResource("2_7muh6")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.025
+shader_parameter/frequency = 7.95
+shader_parameter/speed = 0.02
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0.5)
+shader_parameter/scrolling_speed = 0.08
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("5_dun70")
+shader_parameter/luminance_cutoff = 1.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("5_h7y7e")
+shader_parameter/display_texture = ExtResource("5_h7y7e")
+
+[sub_resource type="Animation" id="Animation_e2npb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_qk457"]
+resource_name = "fadein"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_7muh6"]
+resource_name = "fadein_2"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e2npb"]
+_data = {
+&"RESET": SubResource("Animation_e2npb"),
+&"fadein": SubResource("Animation_qk457"),
+&"fadeout": SubResource("Animation_7muh6")
+}
+
+[node name="MainHome" type="Node2D" unique_id=1455519831]
+script = ExtResource("1_fjrpr")
+
+[node name="Timer" type="Timer" parent="." unique_id=1244961426]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1606607387]
+layer = 28
+
+[node name="COLOR" type="ColorRect" parent="CanvasLayer" unique_id=248044761]
+z_index = -131
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4387834, 0, 0.08265003, 1)
+
+[node name="BG" type="TextureRect" parent="CanvasLayer" unique_id=679740689]
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_do80i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -167.0
+offset_top = -98.0
+offset_right = 167.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_7muh6")
+
+[node name="TEXT" type="RichTextLabel" parent="CanvasLayer" unique_id=1000258366]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -684.0
+offset_right = 684.0
+offset_bottom = 315.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 0, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.15901992, 0, 0.1756613, 1)
+theme_override_constants/outline_size = 144
+theme_override_fonts/normal_font = ExtResource("4_7muh6")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[shake] [wave] you lost you loser"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TEXT2" type="RichTextLabel" parent="CanvasLayer" unique_id=818015220]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1574.0
+offset_top = 837.0
+offset_right = -206.0
+offset_bottom = 1152.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 0, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.15901992, 0, 0.1756613, 1)
+theme_override_constants/outline_size = 144
+theme_override_fonts/normal_font = ExtResource("4_7muh6")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[shake] [wave] 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FREDY" type="TextureRect" parent="CanvasLayer" unique_id=1458232710]
+offset_left = 761.0
+offset_top = 388.0
+offset_right = 1154.0
+offset_bottom = 905.0
+scale = Vector2(1.2146046, 1.2146046)
+texture = ExtResource("5_yym4i")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=687847008]
+z_index = 340
+texture_filter = 1
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=1415647710]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_e2npb")
+autoplay = &"fadeout"
+
+[node name="scene_manager" type="Node" parent="." unique_id=22622343]
+script = ExtResource("3_f6l66")
+switch_to_random_minigame = true
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn", "res://scenes/microgames/DONT TAKE THE MILK.tscn"])
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

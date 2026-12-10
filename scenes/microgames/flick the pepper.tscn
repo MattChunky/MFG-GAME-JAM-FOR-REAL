@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://bpan3xtri7q2y"]
+
+[ext_resource type="Script" uid="uid://cvxv1cwrtc0lk" path="res://scripts/flick_the_pepper.gd" id="1_lwknp"]
+[ext_resource type="Texture2D" uid="uid://c7l8kq5v1f7m" path="res://sprite/DONT-SCREAM/FLICK1.png" id="2_2epjk"]
+[ext_resource type="Texture2D" uid="uid://b8p6fgldjg7tl" path="res://sprite/DONT-SCREAM/YAYY1.png" id="3_38q4y"]
+[ext_resource type="Texture2D" uid="uid://cdrgxxxvwomo2" path="res://sprite/DONT-SCREAM/FLICK2.png" id="3_i23hg"]
+[ext_resource type="Script" uid="uid://b1w5lqgnu5cb4" path="res://scripts/blah_blah_blah,_science_science_sience,_ficker.gd" id="4_2epjk"]
+[ext_resource type="Texture2D" uid="uid://b2nuey5hrx5e8" path="res://sprite/DONT-SCREAM/YAYY2.png" id="4_6xcm2"]
+[ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="5_bvfnh"]
+[ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="6_7cyp0"]
+[ext_resource type="PackedScene" uid="uid://bajoi71rblt8f" path="res://scenes/props/pepper.tscn" id="6_bvfnh"]
+[ext_resource type="Script" uid="uid://cmwlvr7rqduox" path="res://scripts/pepper_win.gd" id="7_8tdg8"]
+[ext_resource type="Script" uid="uid://bmbj0pt3inlsj" path="res://scenes/microgames/killzone.gd" id="9_5ar5r"]
+[ext_resource type="PackedScene" uid="uid://bfoywyml7kj5v" path="res://scenes/props/TIMER.tscn" id="11_6xcm2"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="12_pptr0"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_5bbmo"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="15_pwy6k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2epjk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i23hg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_38q4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6xcm2")
+}],
+"loop": 1,
+"name": &"win",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 38.511337
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8tdg8"]
+shader = ExtResource("5_bvfnh")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.025
+shader_parameter/frequency = 7.95
+shader_parameter/speed = 0.02
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0.5)
+shader_parameter/scrolling_speed = 0.05
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_46h64"]
+shader = ExtResource("14_5bbmo")
+shader_parameter/luminance_cutoff = 1.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("15_pwy6k")
+shader_parameter/display_texture = ExtResource("15_pwy6k")
+
+[sub_resource type="Animation" id="Animation_h7y7e"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_qk457"]
+resource_name = "fadein"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_7muh6"]
+resource_name = "fadein_2"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6sbyv"]
+_data = {
+&"RESET": SubResource("Animation_h7y7e"),
+&"fadein": SubResource("Animation_qk457"),
+&"fadeout": SubResource("Animation_7muh6")
+}
+
+[node name="FlickThePepper" type="Node2D" unique_id=1553429327]
+script = ExtResource("1_lwknp")
+
+[node name="blah blah blah, science science sience, ficker" type="AnimatedSprite2D" parent="." unique_id=1241406155]
+z_index = 2
+texture_filter = 1
+position = Vector2(989.00006, 527)
+scale = Vector2(3.9988222, 3.9988222)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+script = ExtResource("4_2epjk")
+
+[node name="Area2D" type="Area2D" parent="blah blah blah, science science sience, ficker" unique_id=126849572]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="blah blah blah, science science sience, ficker/Area2D" unique_id=1409396523]
+position = Vector2(-14.254212, 26.257732)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="BG" type="TextureRect" parent="." unique_id=989737948]
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_8tdg8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -270.0
+offset_right = 169.0
+offset_bottom = 529.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.408932, 2.0248675)
+texture = ExtResource("6_7cyp0")
+
+[node name="peppers" type="Node2D" parent="." unique_id=1967846206]
+script = ExtResource("7_8tdg8")
+
+[node name="pepper" parent="peppers" unique_id=1844169938 instance=ExtResource("6_bvfnh")]
+position = Vector2(927, 188)
+
+[node name="pepper2" parent="peppers" unique_id=1567087036 instance=ExtResource("6_bvfnh")]
+position = Vector2(1730, 613)
+
+[node name="pepper3" parent="peppers" unique_id=1744480434 instance=ExtResource("6_bvfnh")]
+position = Vector2(584, 892)
+
+[node name="pepper4" parent="peppers" unique_id=956597306 instance=ExtResource("6_bvfnh")]
+position = Vector2(1431, 269)
+
+[node name="pepper5" parent="peppers" unique_id=1502488270 instance=ExtResource("6_bvfnh")]
+position = Vector2(194, 566)
+
+[node name="killzone" type="Area2D" parent="." unique_id=1620855514]
+position = Vector2(41, 1483)
+script = ExtResource("9_5ar5r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1932529058]
+position = Vector2(25, 144)
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="Timer" parent="." unique_id=1891717364 instance=ExtResource("11_6xcm2")]
+offset_left = -87.0
+offset_top = -69.0
+offset_right = -87.0
+offset_bottom = -69.0
+scale = Vector2(0.6127771, 0.6127771)
+
+[node name="actual_timer" parent="Timer" index="1" unique_id=362177606]
+wait_time = 5.0
+
+[node name="TimerChunk6" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="5" unique_id=963613067]
+visible = false
+
+[node name="TimerChunk7" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="6" unique_id=678895356]
+visible = false
+
+[node name="TimerChunk8" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="7" unique_id=1141914253]
+visible = false
+
+[node name="TimerChunk9" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="8" unique_id=1354028696]
+visible = false
+
+[node name="TimerChunk10" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="9" unique_id=1253321984]
+visible = false
+
+[node name="TimerChunk11" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="10" unique_id=2061087262]
+visible = false
+
+[node name="TimerChunk12" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="11" unique_id=1311045237]
+visible = false
+
+[node name="TimerChunk13" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="12" unique_id=235058302]
+visible = false
+
+[node name="TimerChunk14" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="13" unique_id=2064270417]
+visible = false
+
+[node name="TimerChunk15" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="14" unique_id=1961358838]
+visible = false
+
+[node name="scene_manager" type="Node" parent="." unique_id=1227905480]
+script = ExtResource("12_pptr0")
+switch_to_main_scene = true
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1014883994]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1069194741]
+material = SubResource("ShaderMaterial_46h64")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=653366973]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_6sbyv")
+autoplay = &"fadeout"
+
+[connection signal="area_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
+[connection signal="timeout" from="Timer/actual_timer" to="." method="_on_actual_timer_timeout"]
+
+[editable path="Timer"]

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bajoi71rblt8f"]
+
+[ext_resource type="Script" uid="uid://1ex4vudc6ws7" path="res://scripts/pepper.gd" id="1_kfccw"]
+[ext_resource type="Texture2D" uid="uid://dhufwg3rkta8n" path="res://sprite/DONT-SCREAM/peppers2.png" id="2_vyscs"]
+[ext_resource type="Texture2D" uid="uid://bxn462revndo0" path="res://sprite/DONT-SCREAM/peppers1.png" id="3_8eubu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 7.884115
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vyscs")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8eubu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="pepper" type="RigidBody2D" unique_id=1844169938]
+physics_material_override = SubResource("PhysicsMaterial_g4v7s")
+gravity_scale = 0.0
+script = ExtResource("1_kfccw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=831975612]
+position = Vector2(5.3754883, 1.3754578)
+scale = Vector2(17.388277, 17.388277)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="pepper" type="AnimatedSprite2D" parent="." unique_id=432546462]
+texture_filter = 1
+position = Vector2(-2.6245117, -12.624512)
+scale = Vector2(3.021492, 3.021492)
+sprite_frames = SubResource("SpriteFrames_yf5fn")

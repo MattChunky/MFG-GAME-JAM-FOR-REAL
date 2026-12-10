@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bmrtjfvqhrpiu"]
+
+[ext_resource type="Script" uid="uid://x0ygjr8wmvmf" path="res://scripts/main.gd" id="1_n8hkj"]
+[ext_resource type="Texture2D" uid="uid://c102ktmhf1yfu" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 230727.png" id="2_v22kw"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="3_w353s"]
+[ext_resource type="PackedScene" uid="uid://d1q8sbeh6i17b" path="res://scenes/microgames/old or broken minigames/old idk what this is.tscn" id="4_t4roe"]
+[ext_resource type="PackedScene" uid="uid://ms6ksfgaf5rc" path="res://scenes/microgames/old or broken minigames/dont scream!!.tscn" id="5_vev50"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v22kw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="main" type="Node2D" unique_id=452050196]
+script = ExtResource("1_n8hkj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1761606683]
+position = Vector2(574, 319)
+scale = Vector2(1.5121951, 3.352564)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=540892597]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1512374303]
+offset_right = 225.0
+offset_bottom = 108.0
+text = "you won good job"
+scroll_active = false
+
+[node name="Timer" type="Timer" parent="." unique_id=2034865346]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="scene_manager" type="Node" parent="." unique_id=1049066070]
+script = ExtResource("3_w353s")
+switch_to_random_minigame = true
+scenes = Array[PackedScene]([ExtResource("4_t4roe"), ExtResource("5_vev50")])
+main_scene = null
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

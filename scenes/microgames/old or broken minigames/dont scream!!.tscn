@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ms6ksfgaf5rc"]
+
+[ext_resource type="Script" uid="uid://cen7fpmfotrph" path="res://scripts/scene_manager.gd" id="1_op27p"]
+[ext_resource type="Texture2D" uid="uid://18ymyiw4ka6i" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 193848.png" id="2_7eap1"]
+[ext_resource type="Texture2D" uid="uid://dkpxll3tq6p6e" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190209.png" id="3_lv5fp"]
+[ext_resource type="Texture2D" uid="uid://d4l62bhvf7068" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190213.png" id="4_3su8d"]
+[ext_resource type="Texture2D" uid="uid://dee3k1iw7ikns" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190216.png" id="5_2frsp"]
+[ext_resource type="Script" uid="uid://cvo7lfherneab" path="res://scripts/guy_stages.gd" id="6_vyicb"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="7_s7gk6"]
+[ext_resource type="FontFile" uid="uid://bu8aiiumhsg5e" path="res://extras/fonts/Ultra-Regular.ttf" id="8_32sst"]
+[ext_resource type="Texture2D" uid="uid://bul61f0ai7k8i" path="res://sprite/placeholder-or-random/icon.svg" id="9_pwot3"]
+[ext_resource type="Script" uid="uid://cw4yppvfq6cmv" path="res://scripts/buttno.gd" id="10_8wobc"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="11_cgbny"]
+[ext_resource type="PackedScene" uid="uid://d1q8sbeh6i17b" path="res://scenes/microgames/old or broken minigames/old idk what this is.tscn" id="12_31vgy"]
+[ext_resource type="PackedScene" uid="uid://bmrtjfvqhrpiu" path="res://scenes/microgames/old or broken minigames/home scene.tscn" id="13_siji7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7eap1")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lv5fp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3su8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2frsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7eap1")
+}],
+"loop": 1,
+"name": &"stage 1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3su8d")
+}],
+"loop": 1,
+"name": &"stage 2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2frsp")
+}],
+"loop": 1,
+"name": &"stage 3",
+"speed": 5.0
+}]
+
+[node name="test minigame" type="Node2D" unique_id=837342554]
+script = ExtResource("1_op27p")
+spice_speed = 0.001
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=683410210]
+color = Color(0.52200437, 0.64383066, 0.8661222, 1)
+
+[node name="guy" type="AnimatedSprite2D" parent="CanvasModulate" unique_id=60459723]
+position = Vector2(286.00003, 343)
+scale = Vector2(0.4330917, 0.39795697)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"stage 1"
+script = ExtResource("6_vyicb")
+
+[node name="light" type="PointLight2D" parent="CanvasModulate" unique_id=975093195]
+position = Vector2(282, 169)
+texture = ExtResource("7_s7gk6")
+texture_scale = 12.7
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=438707713]
+
+[node name="text" type="RichTextLabel" parent="ui" unique_id=1717409103]
+offset_left = -173.0
+offset_top = -63.0
+offset_right = 717.0
+offset_bottom = 167.0
+theme_override_colors/default_color = Color(1, 0.3254902, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_32sst")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[wave] 0/11"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="(debug, delete later)" type="RichTextLabel" parent="ui" unique_id=1649510060]
+offset_left = 373.0
+offset_top = -44.0
+offset_right = 1263.0
+offset_bottom = 186.0
+theme_override_colors/default_color = Color(1, 0.3254902, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_32sst")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[tornado] [wave] DONT SCREAM!!!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leveltimertext" type="RichTextLabel" parent="ui" unique_id=607296781]
+offset_left = 3.0
+offset_top = 510.0
+offset_right = 212.0
+offset_bottom = 647.0
+theme_override_colors/default_color = Color(1, 0.3254902, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_32sst")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[tornado] 15.00"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="ui" unique_id=1176590924]
+offset_left = 744.0
+offset_top = 213.0
+offset_right = 880.0
+offset_bottom = 349.0
+scale = Vector2(1.7011626, 1.7011626)
+icon = ExtResource("9_pwot3")
+script = ExtResource("10_8wobc")
+
+[node name="spice" type="Timer" parent="." unique_id=57390632]
+wait_time = 0.05
+autostart = true
+
+[node name="minigame timer" type="Timer" parent="." unique_id=1974433951]
+wait_time = 15.0
+one_shot = true
+autostart = true
+
+[node name="scene_manager" type="Node" parent="." unique_id=1382626934]
+script = ExtResource("11_cgbny")
+switch_to_main_scene = true
+scenes = Array[PackedScene]([ExtResource("12_31vgy"), null])
+main_scene = ExtResource("13_siji7")
+
+[connection signal="pressed" from="ui/button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="spice" to="." method="_on_spice_timeout"]
+[connection signal="timeout" from="minigame timer" to="." method="_on_minigame_timer_timeout"]

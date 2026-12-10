@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bfoywyml7kj5v"]
+
+[ext_resource type="Script" uid="uid://bhl5bcvc52yfr" path="res://scripts/timer.gd" id="1_dh0hn"]
+[ext_resource type="Texture2D" uid="uid://1aduyr0wc450" path="res://sprite/DONT-SCREAM/progress bar.png" id="1_pxs17"]
+[ext_resource type="PackedScene" uid="uid://bv8kx5hflu08q" path="res://scenes/props/TIMER_CHUNK.tscn" id="3_dh0hn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[node name="Timer" type="TextureRect" unique_id=1891717364]
+script = ExtResource("1_dh0hn")
+
+[node name="ProgressBar" type="TextureRect" parent="." unique_id=577797497]
+texture_filter = 1
+layout_mode = 0
+offset_left = 192.0
+offset_top = 160.0
+offset_right = 1500.9258
+offset_bottom = 704.0
+scale = Vector2(1.0545115, 1.0545115)
+texture = ExtResource("1_pxs17")
+
+[node name="actual_timer" type="Timer" parent="." unique_id=362177606]
+wait_time = 15.0
+autostart = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=455163793]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 426.0
+offset_right = 1454.0
+offset_bottom = 530.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_g4v7s")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1899128091]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1551810911]
+layout_mode = 2
+theme_override_constants/separation = -12
+
+[node name="TimerChunk" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1378537745 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk2" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=425016131 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk3" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1106054706 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk4" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1183526516 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk5" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1233845769 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk6" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=963613067 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk7" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=678895356 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk8" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1141914253 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk9" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1354028696 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk10" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1253321984 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk11" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2061087262 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk12" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1311045237 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk13" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=235058302 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk14" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2064270417 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerChunk15" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1961358838 instance=ExtResource("3_dh0hn")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3

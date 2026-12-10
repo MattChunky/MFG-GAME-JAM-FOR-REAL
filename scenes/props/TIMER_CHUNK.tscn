@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bv8kx5hflu08q"]
+
+[ext_resource type="Texture2D" uid="uid://chx3xdhn02se7" path="res://sprite/DONT-SCREAM/PROGRESS CHUNK.png" id="1_knai4"]
+
+[node name="TimerChunk" type="TextureRect" unique_id=1378537745]
+texture_filter = 1
+scale = Vector2(2.7457266, 2.7457266)
+texture = ExtResource("1_knai4")

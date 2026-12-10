@@ -1,0 +1,358 @@
+[gd_scene format=3 uid="uid://sf4m5b7mfq2d"]
+
+[ext_resource type="Script" uid="uid://qnqh6cdatru1" path="res://scripts/dont_take_the_milk.gd" id="1_7kr1k"]
+[ext_resource type="Script" uid="uid://wfaao1ijfoxr" path="res://scripts/score_manager.gd" id="2_n8e1o"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="3_oy6ec"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="4_sqff2"]
+[ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="4_vepxd"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="5_sqff2"]
+[ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="5_vepxd"]
+[ext_resource type="Texture2D" uid="uid://b300nk7d2yvk6" path="res://sprite/BG1.png" id="6_y0ygl"]
+[ext_resource type="Texture2D" uid="uid://20u2w00tvbrr" path="res://sprite/dont take the shake/KING-BG-DONT-TAKE-THE-SHAKE.png" id="8_8mu54"]
+[ext_resource type="Texture2D" uid="uid://4krn3go7t88k" path="res://sprite/dont take the shake/KING-DONT-TAKE-THE-SHAKE.png" id="9_4kbod"]
+[ext_resource type="Texture2D" uid="uid://bs2qjc3qxcwqe" path="res://sprite/dont take the shake/KING-HAND-DONT-TAKE-THE-SHAKE.png" id="10_k6hwk"]
+[ext_resource type="Script" uid="uid://cail4nefip7um" path="res://scripts/king_hand.gd" id="11_k6hwk"]
+[ext_resource type="Texture2D" uid="uid://bbny5ud22kejh" path="res://sprite/dont take the shake/THE-SHAKE.png" id="12_3g076"]
+[ext_resource type="Texture2D" uid="uid://b7i26fo55n2qx" path="res://sprite/light_ball_512.png" id="12_66erx"]
+[ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="15_66erx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vepxd"]
+shader = ExtResource("4_vepxd")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.025
+shader_parameter/frequency = 7.95
+shader_parameter/speed = 0.02
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0.5)
+shader_parameter/scrolling_speed = 0.05
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_66erx"]
+shader = ExtResource("4_vepxd")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.075
+shader_parameter/frequency = 10.0
+shader_parameter/speed = 2.0
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(5, 0)
+shader_parameter/scrolling_speed = 0.05
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vepxd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_8mu54")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ohnit"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_4kbod")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4nij6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_k6hwk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y0ygl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_3g076")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sqff2"]
+shader = ExtResource("4_sqff2")
+shader_parameter/luminance_cutoff = 0.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("5_sqff2")
+shader_parameter/display_texture = ExtResource("5_sqff2")
+
+[sub_resource type="Animation" id="Animation_vepxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.0]
+}
+
+[sub_resource type="Animation" id="Animation_ohnit"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4nij6"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_66erx"]
+resource_name = "shing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.46666667, 0.74, 0.96666664),
+"transitions": PackedFloat32Array(0.93303305, 1.0352651, 1.0352651, 0.73204166),
+"update": 0,
+"values": [-2.0, 2.0, 2.0, -2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vprca"]
+_data = {
+&"RESET": SubResource("Animation_vepxd"),
+&"fadein": SubResource("Animation_ohnit"),
+&"fadeout": SubResource("Animation_4nij6"),
+&"shing": SubResource("Animation_66erx")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("15_66erx")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/alpha = -2.0
+shader_parameter/shney_disperse = 4.3000002035514795
+shader_parameter/shney_speed = 0.0010000000475
+shader_parameter/twist_speed = 1.0
+shader_parameter/rota_speed = 1.0750005260624995
+shader_parameter/curve_ci = 0.28800001368
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sp6nx"]
+
+[node name="DontTakeTheMilk" type="Control" unique_id=1970666619]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7kr1k")
+
+[node name="SCORE MANAGER" type="Node" parent="." unique_id=1404258308]
+script = ExtResource("2_n8e1o")
+
+[node name="scene_manager" type="Node" parent="." unique_id=815485086]
+script = ExtResource("3_oy6ec")
+switch_to_main_scene = true
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=548343924]
+layer = -1
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer3" unique_id=469557813]
+z_index = -131
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.43137255, 1)
+
+[node name="BG" type="TextureRect" parent="CanvasLayer3" unique_id=162549773]
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_vepxd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -167.0
+offset_top = -98.0
+offset_right = 167.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_vepxd")
+
+[node name="BG2" type="TextureRect" parent="CanvasLayer3" unique_id=607452643]
+visible = false
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_66erx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1724.0
+offset_top = -149.0
+offset_right = -1390.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_y0ygl")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer3" unique_id=793444702]
+color = Color(0.37474567, 0.59690696, 1, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer3" unique_id=302178168]
+position = Vector2(988, 455)
+scale = Vector2(2.5271957, 2.5271957)
+color = Color(1, 0.35763314, 0.99153453, 1)
+energy = 3.9
+blend_mode = 2
+range_z_min = -131
+range_z_max = -5
+range_layer_min = -16
+texture = ExtResource("12_66erx")
+texture_scale = 1.6
+
+[node name="BG" type="AnimatedSprite2D" parent="." unique_id=1867046709]
+z_index = -5
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(123.368164, 93.57904)
+scale = Vector2(6.764581, 6.764581)
+sprite_frames = SubResource("SpriteFrames_vepxd")
+
+[node name="KING" type="AnimatedSprite2D" parent="." unique_id=1655415867]
+z_index = 2
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-191.4748, 230.92664)
+scale = Vector2(4.821051, 4.821051)
+sprite_frames = SubResource("SpriteFrames_ohnit")
+
+[node name="KING_HAND" type="AnimatedSprite2D" parent="." unique_id=2003288388]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-458, 231.19049)
+scale = Vector2(4.821051, 4.821051)
+sprite_frames = SubResource("SpriteFrames_4nij6")
+script = ExtResource("11_k6hwk")
+
+[node name="Area2D" type="Area2D" parent="KING_HAND" unique_id=651051453]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KING_HAND/Area2D" unique_id=1964246198]
+position = Vector2(72.13292, 39.655563)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="SHAKE" type="AnimatedSprite2D" parent="." unique_id=2085344440]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-554, -16)
+scale = Vector2(8.380582, 8.380582)
+sprite_frames = SubResource("SpriteFrames_y0ygl")
+script = ExtResource("11_k6hwk")
+
+[node name="Area2D" type="Area2D" parent="SHAKE" unique_id=143594838]
+position = Vector2(1.8673741, 12.307661)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SHAKE/Area2D" unique_id=1345804631]
+position = Vector2(90.29842, 38.597378)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2039683725]
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasModulate" unique_id=560376967]
+visible = false
+position = Vector2(47, 66)
+scale = Vector2(2.5271957, 2.5271957)
+color = Color(0.92941177, 0.8156863, 0.9647059, 0.40392157)
+energy = 0.4
+texture = ExtResource("12_66erx")
+texture_scale = 1.6
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1974237757]
+layer = 49
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1759157104]
+z_index = 769
+material = SubResource("ShaderMaterial_sqff2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=1392089259]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_vprca")
+autoplay = &"fadeout"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1031982165]
+visible = false
+material = SubResource("ShaderMaterial_g4v7s")
+offset_right = 612.0
+offset_bottom = 552.0
+texture = SubResource("NoiseTexture2D_sp6nx")
+
+[node name="Timer" type="Timer" parent="." unique_id=380271844]
+autostart = true
+
+[connection signal="area_entered" from="KING_HAND/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

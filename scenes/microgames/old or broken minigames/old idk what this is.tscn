@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://d1q8sbeh6i17b"]
+
+[ext_resource type="Script" uid="uid://cen7fpmfotrph" path="res://scripts/scene_manager.gd" id="1_wimm3"]
+[ext_resource type="Texture2D" uid="uid://18ymyiw4ka6i" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 193848.png" id="2_pmjcn"]
+[ext_resource type="Texture2D" uid="uid://dkpxll3tq6p6e" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190209.png" id="3_5fstp"]
+[ext_resource type="Texture2D" uid="uid://d4l62bhvf7068" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190213.png" id="4_cdel3"]
+[ext_resource type="Texture2D" uid="uid://dee3k1iw7ikns" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 190216.png" id="5_dh06r"]
+[ext_resource type="Script" uid="uid://cvo7lfherneab" path="res://scripts/guy_stages.gd" id="6_yuhqm"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="7_rigw0"]
+[ext_resource type="FontFile" uid="uid://bu8aiiumhsg5e" path="res://extras/fonts/Ultra-Regular.ttf" id="8_mq46r"]
+[ext_resource type="Texture2D" uid="uid://bul61f0ai7k8i" path="res://sprite/placeholder-or-random/icon.svg" id="9_eqi43"]
+[ext_resource type="Script" uid="uid://cw4yppvfq6cmv" path="res://scripts/buttno.gd" id="10_ryd08"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="11_vi8mm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_geewr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pmjcn")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5fstp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cdel3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dh06r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pmjcn")
+}],
+"loop": 1,
+"name": &"stage 1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cdel3")
+}],
+"loop": 1,
+"name": &"stage 2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_dh06r")
+}],
+"loop": 1,
+"name": &"stage 3",
+"speed": 5.0
+}]
+
+[node name="test minigame" type="Node2D" unique_id=837342554]
+script = ExtResource("1_wimm3")
+spice_speed = 0.001
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=683410210]
+color = Color(0.52200437, 0.64383066, 0.8661222, 1)
+
+[node name="guy" type="AnimatedSprite2D" parent="CanvasModulate" unique_id=60459723]
+position = Vector2(286.00003, 343)
+scale = Vector2(0.4330917, 0.39795697)
+sprite_frames = SubResource("SpriteFrames_geewr")
+animation = &"stage 1"
+script = ExtResource("6_yuhqm")
+
+[node name="light" type="PointLight2D" parent="CanvasModulate" unique_id=975093195]
+position = Vector2(282, 169)
+texture = ExtResource("7_rigw0")
+texture_scale = 12.7
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=438707713]
+
+[node name="text" type="RichTextLabel" parent="ui" unique_id=1717409103]
+offset_left = -173.0
+offset_top = -63.0
+offset_right = 717.0
+offset_bottom = 167.0
+theme_override_colors/default_color = Color(1, 0.3254902, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_mq46r")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[wave] 0/11"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leveltimertext" type="RichTextLabel" parent="ui" unique_id=607296781]
+offset_left = 3.0
+offset_top = 510.0
+offset_right = 212.0
+offset_bottom = 647.0
+theme_override_colors/default_color = Color(1, 0.3254902, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_mq46r")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "[wave] 0/11"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="ui" unique_id=1176590924]
+offset_left = 744.0
+offset_top = 213.0
+offset_right = 880.0
+offset_bottom = 349.0
+scale = Vector2(1.7011626, 1.7011626)
+icon = ExtResource("9_eqi43")
+script = ExtResource("10_ryd08")
+
+[node name="spice" type="Timer" parent="." unique_id=57390632]
+wait_time = 0.05
+autostart = true
+
+[node name="minigame timer" type="Timer" parent="." unique_id=1974433951]
+wait_time = 15.0
+autostart = true
+
+[node name="scene_manager" type="Node" parent="." unique_id=1382626934]
+script = ExtResource("11_vi8mm")
+
+[connection signal="pressed" from="ui/button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="spice" to="." method="_on_spice_timeout"]
+[connection signal="timeout" from="minigame timer" to="." method="_on_minigame_timer_timeout"]
