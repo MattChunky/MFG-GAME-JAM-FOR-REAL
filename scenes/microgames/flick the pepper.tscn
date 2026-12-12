@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="6_7cyp0"]
 [ext_resource type="PackedScene" uid="uid://bajoi71rblt8f" path="res://scenes/props/pepper.tscn" id="6_bvfnh"]
 [ext_resource type="Script" uid="uid://cmwlvr7rqduox" path="res://scripts/pepper_win.gd" id="7_8tdg8"]
-[ext_resource type="Script" uid="uid://bmbj0pt3inlsj" path="res://scenes/microgames/killzone.gd" id="9_5ar5r"]
+[ext_resource type="Script" uid="uid://bmbj0pt3inlsj" path="res://scripts/killzone.gd" id="9_5ar5r"]
 [ext_resource type="PackedScene" uid="uid://bfoywyml7kj5v" path="res://scenes/props/TIMER.tscn" id="11_6xcm2"]
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="12_pptr0"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_5bbmo"]
@@ -180,14 +180,17 @@ script = ExtResource("7_8tdg8")
 [node name="pepper" parent="peppers" unique_id=1844169938 instance=ExtResource("6_bvfnh")]
 position = Vector2(927, 188)
 
+[node name="killzone_collision" parent="peppers/pepper" index="2" unique_id=1855580084]
+disabled = true
+
 [node name="pepper2" parent="peppers" unique_id=1567087036 instance=ExtResource("6_bvfnh")]
-position = Vector2(1730, 613)
+position = Vector2(1745, 815)
 
 [node name="pepper3" parent="peppers" unique_id=1744480434 instance=ExtResource("6_bvfnh")]
-position = Vector2(584, 892)
+position = Vector2(571, 898)
 
 [node name="pepper4" parent="peppers" unique_id=956597306 instance=ExtResource("6_bvfnh")]
-position = Vector2(1431, 269)
+position = Vector2(1430, 273)
 
 [node name="pepper5" parent="peppers" unique_id=1502488270 instance=ExtResource("6_bvfnh")]
 position = Vector2(194, 566)
@@ -263,7 +266,10 @@ autoplay = &"fadeout"
 
 [connection signal="area_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_body_exited"]
+[connection signal="body_shape_entered" from="peppers/pepper" to="blah blah blah, science science sience, ficker" method="_on_pepper_body_shape_entered"]
 [connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
 [connection signal="timeout" from="Timer/actual_timer" to="." method="_on_actual_timer_timeout"]
 
+[editable path="peppers/pepper"]
 [editable path="Timer"]

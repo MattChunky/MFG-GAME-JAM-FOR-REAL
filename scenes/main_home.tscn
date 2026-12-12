@@ -122,6 +122,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.4387834, 0, 0.08265003, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="BG" type="TextureRect" parent="CanvasLayer" unique_id=679740689]
 z_index = -131
@@ -138,6 +139,7 @@ offset_bottom = 98.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_7muh6")
+metadata/_edit_use_anchors_ = true
 
 [node name="TEXT" type="RichTextLabel" parent="CanvasLayer" unique_id=1000258366]
 texture_filter = 1
@@ -157,6 +159,7 @@ bbcode_enabled = true
 text = "[shake] [wave] you lost you loser"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="TEXT2" type="RichTextLabel" parent="CanvasLayer" unique_id=818015220]
 texture_filter = 1
@@ -177,6 +180,7 @@ bbcode_enabled = true
 text = "[shake] [wave] 0"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="FREDY" type="TextureRect" parent="CanvasLayer" unique_id=1458232710]
 offset_left = 761.0
@@ -185,6 +189,7 @@ offset_right = 1154.0
 offset_bottom = 905.0
 scale = Vector2(1.2146046, 1.2146046)
 texture = ExtResource("5_yym4i")
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=687847008]
 z_index = 340
@@ -196,6 +201,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=1415647710]
 root_node = NodePath("../../..")

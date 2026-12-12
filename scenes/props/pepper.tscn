@@ -28,6 +28,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_kfccw"]
+radius = 120.14991
+
 [node name="pepper" type="RigidBody2D" unique_id=1844169938]
 physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 gravity_scale = 0.0
@@ -43,3 +46,7 @@ texture_filter = 1
 position = Vector2(-2.6245117, -12.624512)
 scale = Vector2(3.021492, 3.021492)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
+
+[node name="killzone_collision" type="CollisionShape2D" parent="." unique_id=1855580084]
+position = Vector2(5, 1)
+shape = SubResource("CircleShape2D_kfccw")

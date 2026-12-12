@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				if colliding == true:
+				if colliding == true and pepper_collision.name.begins_with("pepper") and Global.minigame_won == false:
 					pepper_collision._on_death()
 				$".".frame = 1
 				print("(when you get hit with the greenscreen of amneisa) hello, hello? hello? hello-")
@@ -27,3 +27,8 @@ func _input(event: InputEvent) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	pepper_collision = body
 	colliding = true
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	pepper_collision = body
+	colliding = false

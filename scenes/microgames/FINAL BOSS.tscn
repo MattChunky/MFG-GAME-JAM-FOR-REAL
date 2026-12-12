@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://caldxu6f1uv5m"]
+
+[ext_resource type="Texture2D" uid="uid://deidwtonnvtc6" path="res://sprite/fried chicken mwhahaha1.png" id="1_h2t65"]
+[ext_resource type="Texture2D" uid="uid://1t5wrobdte52" path="res://sprite/fried chicken mwhahaha2.png" id="2_cpdic"]
+[ext_resource type="Texture2D" uid="uid://0ybu2xn6nesi" path="res://sprite/fried chicken mwhahaha3.png" id="3_8e625"]
+[ext_resource type="Texture2D" uid="uid://cm8eqslewlcc3" path="res://sprite/fried chicken mwhahaha4.png" id="4_1p7o0"]
+[ext_resource type="Texture2D" uid="uid://c8etnwg0njsgu" path="res://sprite/fried chicken mwhahaha5.png" id="5_o7k4a"]
+[ext_resource type="Texture2D" uid="uid://dlfvkjlulxc3l" path="res://sprite/fried chicken mwhahaha6.png" id="6_mngh5"]
+[ext_resource type="Texture2D" uid="uid://160lm02ldcdc" path="res://sprite/fried chicken mwhahaha7.png" id="7_gc5ns"]
+[ext_resource type="Texture2D" uid="uid://cw2u71dfuobkq" path="res://sprite/fried chicken mwhahaha8.png" id="8_clvbv"]
+[ext_resource type="Texture2D" uid="uid://cniul14l23rw7" path="res://sprite/fried chicken mwhahaha9.png" id="9_ubtl3"]
+[ext_resource type="Texture2D" uid="uid://bld1p3t860p5d" path="res://sprite/fried chicken mwhahaha10.png" id="10_dmwf2"]
+[ext_resource type="Texture2D" uid="uid://ddd0hhi7g8thj" path="res://sprite/fried chicken mwhahaha11.png" id="11_32m86"]
+[ext_resource type="Texture2D" uid="uid://0cfttgftoyea" path="res://sprite/fried chicken mwhahaha12.png" id="12_avg5k"]
+[ext_resource type="Texture2D" uid="uid://di7ndiojngxdt" path="res://sprite/fried chicken mwhahaha13.png" id="13_s0u6h"]
+[ext_resource type="Texture2D" uid="uid://5eheur330e1i" path="res://sprite/bell1.png" id="15_8e625"]
+[ext_resource type="Texture2D" uid="uid://c3lvfrb4qjmae" path="res://sprite/bell2.png" id="16_1p7o0"]
+[ext_resource type="Script" uid="uid://dpem8nqkxqx7s" path="res://scripts/bell.gd" id="16_o7k4a"]
+[ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="17_1p7o0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h2t65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cpdic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8e625")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1p7o0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o7k4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mngh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gc5ns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_clvbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ubtl3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dmwf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_32m86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_avg5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_s0u6h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_8e625")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1p7o0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_g4v7s"]
+frames = 2
+pause = true
+one_shot = true
+frame_0/texture = ExtResource("15_8e625")
+frame_1/texture = ExtResource("16_1p7o0")
+frame_1/duration = 1.0
+
+[node name="Node2D" type="Node2D" unique_id=1474217586]
+
+[node name="CHICKEN 1" type="AnimatedSprite2D" parent="." unique_id=99324495]
+position = Vector2(999, 545.00006)
+scale = Vector2(0.5549451, 0.5549451)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2116066567]
+visible = false
+texture_filter = 1
+position = Vector2(263, 378)
+scale = Vector2(4.0617843, 4.0617843)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1088818574]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=371191943]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 297.99988
+offset_top = -81.00006
+offset_right = 433.99988
+offset_bottom = 54.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.347044, 5.347044)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+disabled = true
+icon = SubResource("AnimatedTexture_g4v7s")
+flat = true
+script = ExtResource("16_o7k4a")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=946925321]
+script = ExtResource("17_1p7o0")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]

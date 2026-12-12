@@ -3,7 +3,7 @@ extends RigidBody2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	add_to_group("peppers")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -13,4 +13,6 @@ func _process(delta: float) -> void:
 #heh im so pro, i used an underscore before the function
 func _on_death() -> void:
 	$pepper.animation = "death"
+	$killzone_collision.disabled = false
+	$CollisionShape2D.disabled = true
 	gravity_scale = 5

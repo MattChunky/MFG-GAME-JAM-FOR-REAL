@@ -41,7 +41,7 @@ func _on_spice_timeout() -> void:
 	#spiceometer += .01
 
 	
-	spiceometer += 0.01
+	spiceometer += 0.02
 	
 	if $spice.wait_time < 0.01:
 		$spice.wait_time = .01

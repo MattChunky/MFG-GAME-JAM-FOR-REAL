@@ -1,0 +1,534 @@
+[gd_scene format=3 uid="uid://dkqpovlltj28g"]
+
+[ext_resource type="Texture2D" uid="uid://cdlgx8do5rs78" path="res://sprite/weird fairy thinhg1.png" id="1_5iej3"]
+[ext_resource type="Script" uid="uid://bt3b6ynlet0pl" path="res://scripts/fairy.gd" id="1_a3l0v"]
+[ext_resource type="Script" uid="uid://dtfysqdw30v5h" path="res://scripts/firega.gd" id="1_abpij"]
+[ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="1_tigqt"]
+[ext_resource type="Texture2D" uid="uid://dxnafbwtvcjn3" path="res://sprite/weird fairy thinhg2.png" id="2_pwuu1"]
+[ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="2_qs36c"]
+[ext_resource type="Texture2D" uid="uid://cqriivwrwyqcp" path="res://sprite/fire.png" id="3_a3l0v"]
+[ext_resource type="Texture2D" uid="uid://btbqgqg1wirdd" path="res://sprite/ice cub.png" id="4_0ygv2"]
+[ext_resource type="Script" uid="uid://b31l6kxxwncqo" path="res://scripts/flame_track.gd" id="4_o2u1u"]
+[ext_resource type="Texture2D" uid="uid://b15ha0kqmkyul" path="res://sprite/fire floor.png" id="5_pwuu1"]
+[ext_resource type="Texture2D" uid="uid://b1xs5rh4d2qmr" path="res://sprite/weird fairy thinhg rest.png" id="6_hc5mn"]
+[ext_resource type="Texture2D" uid="uid://dr0egsipjg7i6" path="res://sprite/weird fairy thinhg.png" id="7_pt2bv"]
+[ext_resource type="Script" uid="uid://fprsko0erdkg" path="res://scripts/flame.gd" id="10_pt2bv"]
+[ext_resource type="Script" uid="uid://y63oeo00j75c" path="res://scripts/ice_cube.gd" id="13_0wyng"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_fh15u"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="15_0wyng"]
+[ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="16_spvt8"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="17_fh15u"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="19_spvt8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hc5mn"]
+shader = ExtResource("1_tigqt")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.025
+shader_parameter/frequency = 7.95
+shader_parameter/speed = 0.02
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(3, 0.5)
+shader_parameter/scrolling_speed = 0.05
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 29.623621
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_hc5mn")
+}],
+"loop": 1,
+"name": &"chill",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_pt2bv")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5iej3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pwuu1")
+}],
+"loop": 1,
+"name": &"flap",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 59.008472
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_a3l0v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(179.98645, 166.61755)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2u1u"]
+size = Vector2(100.80323, 50.281624)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tigqt"]
+size = Vector2(26.097961, 47.479797)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qs36c"]
+size = Vector2(100.47705, 21.605179)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hc5mn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0ygv2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wyng"]
+size = Vector2(128.25659, 166.61755)
+
+[sub_resource type="Gradient" id="Gradient_7numd"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fcnqv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3gngh"]
+noise = SubResource("FastNoiseLite_fcnqv")
+color_ramp = SubResource("Gradient_7numd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0u6y"]
+shader = ExtResource("19_spvt8")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_3gngh")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_yf5fn"]
+frame_0/texture = ExtResource("5_pwuu1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ygv2"]
+size = Vector2(7534, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(7624, 122)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kr0dd"]
+shader = ExtResource("14_fh15u")
+shader_parameter/luminance_cutoff = 0.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("15_0wyng")
+shader_parameter/display_texture = ExtResource("15_0wyng")
+
+[sub_resource type="Animation" id="Animation_vepxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.0]
+}
+
+[sub_resource type="Animation" id="Animation_ohnit"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4nij6"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_66erx"]
+resource_name = "shing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.46666667, 0.74, 0.96666664),
+"transitions": PackedFloat32Array(0.93303305, 1.0352651, 1.0352651, 0.73204166),
+"update": 0,
+"values": [-2.0, 2.0, 2.0, -2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e3tdt"]
+_data = {
+&"RESET": SubResource("Animation_vepxd"),
+&"fadein": SubResource("Animation_ohnit"),
+&"fadeout": SubResource("Animation_4nij6"),
+&"shing": SubResource("Animation_66erx")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8nig"]
+shader = ExtResource("16_spvt8")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/alpha = -2.0
+shader_parameter/shney_disperse = 4.3000002035514795
+shader_parameter/shney_speed = 0.0010000000475
+shader_parameter/twist_speed = 1.0
+shader_parameter/rota_speed = 1.0750005260624995
+shader_parameter/curve_ci = 0.28800001368
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f025e"]
+
+[node name="Firega" type="Node2D" unique_id=973161507]
+script = ExtResource("1_abpij")
+
+[node name="BG" type="TextureRect" parent="." unique_id=2087782493]
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_hc5mn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -270.0
+offset_right = 169.0
+offset_bottom = 529.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.408932, 2.0248675)
+texture = ExtResource("2_qs36c")
+
+[node name="fairy" type="CharacterBody2D" parent="." unique_id=496116980]
+z_index = 4
+position = Vector2(295, 511)
+collision_layer = 65535
+collision_mask = 65535
+script = ExtResource("1_a3l0v")
+flap_force = -500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fairy" unique_id=1948055343]
+position = Vector2(25.888683, 9.294818e-05)
+scale = Vector2(1.4474688, 1.4474688)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="fairy" unique_id=1422434376]
+texture_filter = 1
+position = Vector2(-1, 0)
+scale = Vector2(1.4474688, 1.4474688)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"flap"
+autoplay = "flap"
+
+[node name="Area2D" type="Area2D" parent="fairy" unique_id=32872770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fairy/Area2D" unique_id=35240514]
+position = Vector2(16, 6)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="flame track" type="Node2D" parent="." unique_id=120545596]
+script = ExtResource("4_o2u1u")
+
+[node name="flame" type="AnimatedSprite2D" parent="flame track" unique_id=1206688399]
+texture_filter = 1
+position = Vector2(1210.0001, 759)
+scale = Vector2(1.7896496, 2.443666)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("10_pt2bv")
+
+[node name="Area2D" type="Area2D" parent="flame track/flame" unique_id=348637934]
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flame track/flame/Area2D" unique_id=708140680]
+position = Vector2(-6.2070313, 86.687546)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="flame track/flame/Area2D" unique_id=461789037]
+position = Vector2(-7.6505127, 40.052536)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_o2u1u")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="flame track/flame/Area2D" unique_id=530561384]
+position = Vector2(2.0209365, -14.166008)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_tigqt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="flame track/flame/Area2D" unique_id=1759891828]
+position = Vector2(-4.330475, 9.514481)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_qs36c")
+
+[node name="flame3" type="AnimatedSprite2D" parent="flame track" unique_id=401805686]
+texture_filter = 1
+position = Vector2(3792.9998, 784)
+scale = Vector2(1.8430002, 2.5165133)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("10_pt2bv")
+
+[node name="Area2D" type="Area2D" parent="flame track/flame3" unique_id=719782281]
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flame track/flame3/Area2D" unique_id=1653707371]
+position = Vector2(-6.2070313, 86.687546)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="flame track/flame3/Area2D" unique_id=1154248012]
+position = Vector2(-7.6505127, 40.052536)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_o2u1u")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="flame track/flame3/Area2D" unique_id=1026525650]
+position = Vector2(2.0209365, -14.166008)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_tigqt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="flame track/flame3/Area2D" unique_id=1437325]
+position = Vector2(-4.330475, 9.514481)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_qs36c")
+
+[node name="flame2" type="AnimatedSprite2D" parent="flame track" unique_id=568006376]
+texture_filter = 1
+position = Vector2(2736, 267)
+rotation = -3.1415925
+scale = Vector2(1.8025199, 2.4612398)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("10_pt2bv")
+
+[node name="Area2D" type="Area2D" parent="flame track/flame2" unique_id=729176025]
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flame track/flame2/Area2D" unique_id=1917797054]
+position = Vector2(-6.2070313, 86.687546)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="flame track/flame2/Area2D" unique_id=1300480745]
+position = Vector2(-7.6505127, 40.052536)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_o2u1u")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="flame track/flame2/Area2D" unique_id=1841446522]
+position = Vector2(2.0209365, -14.166008)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_tigqt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="flame track/flame2/Area2D" unique_id=1315268943]
+position = Vector2(-4.330475, 9.514481)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_qs36c")
+
+[node name="flame4" type="AnimatedSprite2D" parent="flame track" unique_id=46822028]
+texture_filter = 1
+position = Vector2(4837.0005, 290)
+rotation = -3.1415925
+scale = Vector2(1.8835412, 2.5718699)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("10_pt2bv")
+
+[node name="Area2D" type="Area2D" parent="flame track/flame4" unique_id=1319640999]
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flame track/flame4/Area2D" unique_id=1328189744]
+position = Vector2(-6.2070313, 86.687546)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="flame track/flame4/Area2D" unique_id=1377754681]
+position = Vector2(-7.6505127, 40.052536)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_o2u1u")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="flame track/flame4/Area2D" unique_id=575257478]
+position = Vector2(2.0209365, -14.166008)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_tigqt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="flame track/flame4/Area2D" unique_id=2091831327]
+position = Vector2(-4.330475, 9.514481)
+scale = Vector2(0.8849742, -1.5847181)
+shape = SubResource("RectangleShape2D_qs36c")
+
+[node name="ice cube" type="AnimatedSprite2D" parent="flame track" unique_id=847685512]
+z_index = 1
+texture_filter = 1
+position = Vector2(6878.9995, 525)
+scale = Vector2(5.901365, 5.901365)
+sprite_frames = SubResource("SpriteFrames_hc5mn")
+script = ExtResource("13_0wyng")
+
+[node name="Area2D" type="Area2D" parent="flame track/ice cube" unique_id=39325425]
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="flame track/ice cube/Area2D" unique_id=962401327]
+position = Vector2(-10.769531, 11.512146)
+scale = Vector2(1.0000005, 1.0000005)
+shape = SubResource("RectangleShape2D_0wyng")
+
+[node name="AnimatedSprite2D3" type="TextureRect" parent="." unique_id=1415457014]
+clip_children = 2
+z_index = 2
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_d0u6y")
+clip_contents = true
+offset_left = -68.0
+offset_top = 462.0
+offset_right = 3660.9226
+offset_bottom = 994.2886
+scale = Vector2(1.7058415, 1.7058415)
+stretch_mode = 1
+
+[node name="AnimatedSprite2D" type="TextureRect" parent="AnimatedSprite2D3" unique_id=734483563]
+z_index = 2
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_d0u6y")
+layout_mode = 0
+offset_top = -2.847168
+offset_right = 3728.9226
+offset_bottom = 253.15283
+scale = Vector2(2.0630624, 2.0630624)
+texture = SubResource("AnimatedTexture_yf5fn")
+stretch_mode = 1
+
+[node name="AnimatedSprite2D4" type="TextureRect" parent="." unique_id=356481244]
+clip_children = 2
+z_index = 2
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_d0u6y")
+clip_contents = true
+offset_left = 6267.0
+offset_top = 674.0
+offset_right = 9995.923
+offset_bottom = 1206.2886
+rotation = 3.1415927
+scale = Vector2(1.7058415, 1.7058415)
+stretch_mode = 1
+
+[node name="AnimatedSprite2D" type="TextureRect" parent="AnimatedSprite2D4" unique_id=234162102]
+z_index = 2
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_d0u6y")
+layout_mode = 0
+offset_top = -2.847168
+offset_right = 3728.9226
+offset_bottom = 253.15283
+scale = Vector2(2.0630624, 2.0630624)
+texture = SubResource("AnimatedTexture_yf5fn")
+stretch_mode = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1743431113]
+position = Vector2(-6, -4)
+collision_layer = 65535
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1190186886]
+position = Vector2(3768, 23)
+shape = SubResource("RectangleShape2D_0ygv2")
+
+[node name="CollisionShape2D" type="StaticBody2D" parent="." unique_id=518480312]
+light_mask = 1048575
+position = Vector2(3811, 1102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=492052920]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=616968917]
+layer = 49
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=933697524]
+z_index = 769
+material = SubResource("ShaderMaterial_kr0dd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=1895802695]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_e3tdt")
+autoplay = &"fadeout"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=529315402]
+visible = false
+material = SubResource("ShaderMaterial_o8nig")
+offset_right = 612.0
+offset_bottom = 552.0
+texture = SubResource("NoiseTexture2D_f025e")
+
+[node name="scene_manager" type="Node" parent="." unique_id=754955623]
+script = ExtResource("17_fh15u")
+switch_to_main_scene = true
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
+
+[connection signal="area_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="flame track/flame/Area2D" to="flame track/flame" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="flame track/flame3/Area2D" to="flame track/flame3" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="flame track/flame2/Area2D" to="flame track/flame2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="flame track/flame4/Area2D" to="flame track/flame4" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="flame track/ice cube/Area2D" to="flame track/ice cube" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="flame track/ice cube/Area2D" to="flame track/ice cube" method="_on_area_2d_body_entered"]
