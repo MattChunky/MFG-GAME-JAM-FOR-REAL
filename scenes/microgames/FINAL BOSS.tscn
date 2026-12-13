@@ -1,83 +1,21 @@
 [gd_scene format=3 uid="uid://caldxu6f1uv5m"]
 
-[ext_resource type="Texture2D" uid="uid://deidwtonnvtc6" path="res://sprite/fried chicken mwhahaha1.png" id="1_h2t65"]
-[ext_resource type="Texture2D" uid="uid://1t5wrobdte52" path="res://sprite/fried chicken mwhahaha2.png" id="2_cpdic"]
-[ext_resource type="Texture2D" uid="uid://0ybu2xn6nesi" path="res://sprite/fried chicken mwhahaha3.png" id="3_8e625"]
-[ext_resource type="Texture2D" uid="uid://cm8eqslewlcc3" path="res://sprite/fried chicken mwhahaha4.png" id="4_1p7o0"]
-[ext_resource type="Texture2D" uid="uid://c8etnwg0njsgu" path="res://sprite/fried chicken mwhahaha5.png" id="5_o7k4a"]
-[ext_resource type="Texture2D" uid="uid://dlfvkjlulxc3l" path="res://sprite/fried chicken mwhahaha6.png" id="6_mngh5"]
-[ext_resource type="Texture2D" uid="uid://160lm02ldcdc" path="res://sprite/fried chicken mwhahaha7.png" id="7_gc5ns"]
-[ext_resource type="Texture2D" uid="uid://cw2u71dfuobkq" path="res://sprite/fried chicken mwhahaha8.png" id="8_clvbv"]
-[ext_resource type="Texture2D" uid="uid://cniul14l23rw7" path="res://sprite/fried chicken mwhahaha9.png" id="9_ubtl3"]
-[ext_resource type="Texture2D" uid="uid://bld1p3t860p5d" path="res://sprite/fried chicken mwhahaha10.png" id="10_dmwf2"]
-[ext_resource type="Texture2D" uid="uid://ddd0hhi7g8thj" path="res://sprite/fried chicken mwhahaha11.png" id="11_32m86"]
-[ext_resource type="Texture2D" uid="uid://0cfttgftoyea" path="res://sprite/fried chicken mwhahaha12.png" id="12_avg5k"]
-[ext_resource type="Texture2D" uid="uid://di7ndiojngxdt" path="res://sprite/fried chicken mwhahaha13.png" id="13_s0u6h"]
+[ext_resource type="PackedScene" uid="uid://psv5ud7042b6" path="res://scenes/props/plate.tscn" id="1_6gvnf"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="7_8e625"]
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="7_vs1i8"]
+[ext_resource type="Script" uid="uid://di2gk6s3t8mce" path="res://scripts/level_timer.gd" id="8_ol33m"]
+[ext_resource type="Script" uid="uid://q1xmc45yn8xy" path="res://scripts/plate_count.gd" id="9_5e80s"]
+[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="9_pr3k0"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_dfsgt"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="11_5e80s"]
+[ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="12_h2t65"]
+[ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="14_cpdic"]
+[ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="15_1p7o0"]
 [ext_resource type="Texture2D" uid="uid://5eheur330e1i" path="res://sprite/bell1.png" id="15_8e625"]
 [ext_resource type="Texture2D" uid="uid://c3lvfrb4qjmae" path="res://sprite/bell2.png" id="16_1p7o0"]
 [ext_resource type="Script" uid="uid://dpem8nqkxqx7s" path="res://scripts/bell.gd" id="16_o7k4a"]
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="17_1p7o0"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_h2t65")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_cpdic")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_8e625")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_1p7o0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_o7k4a")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_mngh5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_gc5ns")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_clvbv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_ubtl3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_dmwf2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_32m86")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_avg5k")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_s0u6h")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("15_8e625")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_1p7o0")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="AudioStream" uid="uid://dojwb8b6eeemu" path="res://audio/sfx/FINALE/freesound_community-reception-bell-14620.mp3" id="17_o7k4a"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_g4v7s"]
 frames = 2
@@ -87,23 +25,139 @@ frame_0/texture = ExtResource("15_8e625")
 frame_1/texture = ExtResource("16_1p7o0")
 frame_1/duration = 1.0
 
+[sub_resource type="Gradient" id="Gradient_1p7o0"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8e625"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcnqv"]
+noise = SubResource("FastNoiseLite_8e625")
+color_ramp = SubResource("Gradient_1p7o0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3gngh"]
+shader = ExtResource("7_8e625")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.1
+shader_parameter/fps = 6.46
+shader_parameter/noise = SubResource("NoiseTexture2D_fcnqv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cpdic"]
+shader = ExtResource("10_dfsgt")
+shader_parameter/luminance_cutoff = 0.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("11_5e80s")
+shader_parameter/display_texture = ExtResource("11_5e80s")
+
+[sub_resource type="Animation" id="Animation_vepxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.0]
+}
+
+[sub_resource type="Animation" id="Animation_ohnit"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_4nij6"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_66erx"]
+resource_name = "shing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.46666667, 0.74, 0.96666664),
+"transitions": PackedFloat32Array(0.93303305, 1.0352651, 1.0352651, 0.73204166),
+"update": 0,
+"values": [-2.0, 2.0, 2.0, -2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8e625"]
+_data = {
+&"RESET": SubResource("Animation_vepxd"),
+&"fadein": SubResource("Animation_ohnit"),
+&"fadeout": SubResource("Animation_4nij6"),
+&"shing": SubResource("Animation_66erx")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1p7o0"]
+shader = ExtResource("12_h2t65")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/alpha = -2.0
+shader_parameter/shney_disperse = 4.3000002035514795
+shader_parameter/shney_speed = 0.0010000000475
+shader_parameter/twist_speed = 1.0
+shader_parameter/rota_speed = 1.0750005260624995
+shader_parameter/curve_ci = 0.28800001368
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o7k4a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o7k4a"]
+shader = ExtResource("14_cpdic")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.025
+shader_parameter/frequency = 7.95
+shader_parameter/speed = 0.16
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0.5)
+shader_parameter/scrolling_speed = 0.05
+shader_parameter/enable_palette_cycling = false
+shader_parameter/palette_speed = 0.115
+
 [node name="Node2D" type="Node2D" unique_id=1474217586]
 
-[node name="CHICKEN 1" type="AnimatedSprite2D" parent="." unique_id=99324495]
-position = Vector2(999, 545.00006)
-scale = Vector2(0.5549451, 0.5549451)
-sprite_frames = SubResource("SpriteFrames_g4v7s")
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1088818574]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2116066567]
-visible = false
-texture_filter = 1
-position = Vector2(263, 378)
-scale = Vector2(4.0617843, 4.0617843)
-sprite_frames = SubResource("SpriteFrames_yf5fn")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1088818574]
-
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=371191943]
+[node name="Button" type="Button" parent="CanvasLayer2" unique_id=371191943]
 texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -124,7 +178,95 @@ icon = SubResource("AnimatedTexture_g4v7s")
 flat = true
 script = ExtResource("16_o7k4a")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="CanvasLayer2/Button" unique_id=1728094343]
+stream = ExtResource("17_o7k4a")
+pitch_scale = 1.8
+
 [node name="Node2D" type="Node2D" parent="." unique_id=946925321]
 script = ExtResource("17_1p7o0")
 
-[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
+[node name="plate" parent="." unique_id=1113385458 instance=ExtResource("1_6gvnf")]
+
+[node name="CHICKEN 1" parent="plate/plate_sprite" parent_id_path=PackedInt32Array(1113385458, 333870841) index="0" unique_id=1409468592]
+material = SubResource("ShaderMaterial_3gngh")
+
+[node name="Timer" type="Timer" parent="." unique_id=1328394528]
+wait_time = 45.0
+one_shot = true
+autostart = true
+
+[node name="level timer" type="RichTextLabel" parent="." unique_id=1336727049]
+offset_right = 725.0
+offset_bottom = 226.0
+theme_override_fonts/normal_font = ExtResource("7_vs1i8")
+theme_override_font_sizes/normal_font_size = 155
+bbcode_enabled = true
+text = "[tornado]45.00"
+scroll_active = false
+script = ExtResource("8_ol33m")
+
+[node name="plate_count" type="RichTextLabel" parent="." unique_id=35644372]
+offset_left = 1191.0
+offset_right = 1916.0
+offset_bottom = 226.0
+theme_override_fonts/normal_font = ExtResource("7_vs1i8")
+theme_override_font_sizes/normal_font_size = 155
+bbcode_enabled = true
+text = "[tornado]0
+"
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("9_5e80s")
+
+[node name="scene_manager" type="Node" parent="." unique_id=2055124577]
+script = ExtResource("9_pr3k0")
+switch_to_main_scene = true
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=408924566]
+layer = 49
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=39830123]
+z_index = 769
+material = SubResource("ShaderMaterial_cpdic")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=768051093]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_8e625")
+autoplay = &"fadeout"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=897538852]
+visible = false
+material = SubResource("ShaderMaterial_1p7o0")
+offset_right = 612.0
+offset_bottom = 552.0
+texture = SubResource("NoiseTexture2D_o7k4a")
+
+[node name="BG" type="TextureRect" parent="." unique_id=1000299874]
+z_index = -131
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_o7k4a")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -270.0
+offset_right = 169.0
+offset_bottom = 529.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.408932, 2.0248675)
+texture = ExtResource("15_1p7o0")
+
+[connection signal="pressed" from="CanvasLayer2/Button" to="CanvasLayer2/Button" method="_on_pressed"]
+[connection signal="timeout" from="Timer" to="level timer" method="_on_timer_timeout"]
+
+[editable path="plate"]

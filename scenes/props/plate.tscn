@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://psv5ud7042b6"]
+
+[ext_resource type="Texture2D" uid="uid://ds6j60tqwjhcm" path="res://sprite/plate.png" id="1_5y2l0"]
+[ext_resource type="Texture2D" uid="uid://8giqwndxh1wb" path="res://sprite/chicken1.png" id="2_moiu7"]
+[ext_resource type="Script" uid="uid://6enxejq1ljf2" path="res://scripts/plate.gd" id="2_o3jty"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="3_d1onw"]
+[ext_resource type="Texture2D" uid="uid://m282lultgco4" path="res://sprite/chicken2.png" id="3_o3jty"]
+[ext_resource type="Texture2D" uid="uid://rbg3djlqm4yl" path="res://sprite/chicken3.png" id="4_d1onw"]
+[ext_resource type="Texture2D" uid="uid://dpr481g6e8wo5" path="res://sprite/chicken4.png" id="5_r0aef"]
+[ext_resource type="Texture2D" uid="uid://xme0m5mdvd13" path="res://sprite/chicken5.png" id="6_qxo23"]
+[ext_resource type="Texture2D" uid="uid://ccs82sbg00lu1" path="res://sprite/chicken6.png" id="7_2c1a4"]
+[ext_resource type="Texture2D" uid="uid://dqh3gqx35r5op" path="res://sprite/chicken7.png" id="8_4mksp"]
+[ext_resource type="Texture2D" uid="uid://cjf37g8fs8fjt" path="res://sprite/chicken8.png" id="9_5v3sf"]
+[ext_resource type="Texture2D" uid="uid://84rqwfw2jsxu" path="res://sprite/chicken9.png" id="10_xfeh3"]
+[ext_resource type="Texture2D" uid="uid://7gbctbylnwpb" path="res://sprite/chicken10.png" id="11_i06ww"]
+[ext_resource type="Texture2D" uid="uid://bp8bd2uldr7cx" path="res://sprite/chicken11.png" id="12_uwgij"]
+[ext_resource type="Texture2D" uid="uid://p0s0clgb3e1q" path="res://sprite/chicken12.png" id="13_64pbn"]
+[ext_resource type="AudioStream" uid="uid://c3qnaqv5esk1p" path="res://audio/sfx/FINALE/freesound_community-taco-crunch-108204.mp3" id="14_pqeq8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d0u6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5y2l0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_gc5ns"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mngh5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o7k4a"]
+noise = SubResource("FastNoiseLite_mngh5")
+color_ramp = SubResource("Gradient_gc5ns")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1p7o0"]
+shader = ExtResource("3_d1onw")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.2
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_o7k4a")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_moiu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_o3jty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d1onw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r0aef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qxo23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2c1a4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4mksp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5v3sf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xfeh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_i06ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_uwgij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_64pbn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_mngh5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-536, 519.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_gc5ns"]
+resource_name = "plate_slide_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 0.8),
+"transitions": PackedFloat32Array(3.249009, 0.65975446, 0.40612647),
+"update": 0,
+"values": [Vector2(-536, 519.00006), Vector2(1012.21, 519), Vector2(942, 519.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_clvbv"]
+resource_name = "plate_slide_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23, 0.76666665),
+"transitions": PackedFloat32Array(1.8025023, 0.3077861, 0.29730177),
+"update": 0,
+"values": [Vector2(942, 519.00006), Vector2(834.00006, 519.00006), Vector2(2457, 519.00006)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_clvbv"]
+_data = {
+&"RESET": SubResource("Animation_mngh5"),
+&"plate_slide_in": SubResource("Animation_gc5ns"),
+&"plate_slide_out": SubResource("Animation_clvbv")
+}
+
+[node name="plate" type="Node2D" unique_id=1113385458]
+script = ExtResource("2_o3jty")
+
+[node name="plate_sprite" type="AnimatedSprite2D" parent="." unique_id=333870841]
+z_index = -1
+texture_filter = 1
+position = Vector2(-536, 519.00006)
+scale = Vector2(3.9784791, 3.9784791)
+sprite_frames = SubResource("SpriteFrames_d0u6y")
+
+[node name="CHICKEN 1" type="AnimatedSprite2D" parent="plate_sprite" unique_id=1409468592]
+texture_filter = 1
+material = SubResource("ShaderMaterial_1p7o0")
+position = Vector2(-6.690033, 1.5258789e-05)
+scale = Vector2(1.1794087, 1.1794087)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="plate_sprite/CHICKEN 1" unique_id=912508313]
+stream = ExtResource("14_pqeq8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="plate_sprite" unique_id=885944120]
+libraries/ = SubResource("AnimationLibrary_clvbv")
+autoplay = &"plate_slide_in"
