@@ -13,6 +13,7 @@ func _process(delta: float) -> void:
 #heh im so pro, i used an underscore before the function
 func _on_death() -> void:
 	$pepper.animation = "death"
+	$"../pepper3/AudioStreamPlayer2D".play()
 	$killzone_collision.disabled = false
 	$CollisionShape2D.disabled = true
 	gravity_scale = 5

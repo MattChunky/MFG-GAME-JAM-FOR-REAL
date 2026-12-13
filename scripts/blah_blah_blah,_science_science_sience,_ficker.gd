@@ -5,6 +5,7 @@ var mousey
 
 var colliding
 var pepper_collision
+var pepper_count:= 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -19,6 +20,9 @@ func _input(event: InputEvent) -> void:
 			if event.pressed:
 				if colliding == true and pepper_collision.name.begins_with("pepper") and Global.minigame_won == false:
 					pepper_collision._on_death()
+					pepper_count += 0.06
+					$"../AudioStreamPlayer2D2".pitch_scale += pepper_count
+					$"../AudioStreamPlayer2D2".play()
 				$".".frame = 1
 				print("(when you get hit with the greenscreen of amneisa) hello, hello? hello? hello-")
 			else:

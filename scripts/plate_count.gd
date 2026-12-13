@@ -11,7 +11,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	text = str($"../CanvasLayer2/Button".score)
-	if $"../CanvasLayer2/Button".score >= 3 and alreadydone == false:
+	if $"../CanvasLayer2/Button".score >= 10 and alreadydone == false:
 		alreadydone = true
 		$"../Timer".paused = true
 		$"../Timer2".start()

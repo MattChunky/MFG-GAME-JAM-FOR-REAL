@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://clsuejmy5nq8h" path="res://scripts/spinny wheee.gd" id="2_0t34t"]
 [ext_resource type="PackedScene" uid="uid://dbmohar0ppf8l" path="res://scenes/props/money_bill.tscn" id="5_u2jyq"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="6_5rx3a"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="7_w5qeb"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="7_5rx3a"]
 [ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="8_l005i"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
@@ -71,8 +71,8 @@ _data = {
 shader = ExtResource("6_5rx3a")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("7_w5qeb")
-shader_parameter/display_texture = ExtResource("7_w5qeb")
+shader_parameter/mask_texture = ExtResource("7_5rx3a")
+shader_parameter/display_texture = ExtResource("7_5rx3a")
 
 [sub_resource type="Animation" id="Animation_vepxd"]
 length = 0.001

@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="3_oy6ec"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="4_sqff2"]
 [ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="4_vepxd"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="5_sqff2"]
 [ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="5_vepxd"]
 [ext_resource type="Texture2D" uid="uid://b300nk7d2yvk6" path="res://sprite/BG1.png" id="6_y0ygl"]
 [ext_resource type="Texture2D" uid="uid://20u2w00tvbrr" path="res://sprite/dont take the shake/KING-BG-DONT-TAKE-THE-SHAKE.png" id="8_8mu54"]
@@ -14,7 +13,11 @@
 [ext_resource type="Script" uid="uid://cail4nefip7um" path="res://scripts/king_hand.gd" id="11_k6hwk"]
 [ext_resource type="Texture2D" uid="uid://bbny5ud22kejh" path="res://sprite/dont take the shake/THE-SHAKE.png" id="12_3g076"]
 [ext_resource type="Texture2D" uid="uid://b7i26fo55n2qx" path="res://sprite/light_ball_512.png" id="12_66erx"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="13_66erx"]
 [ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="15_66erx"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="16_i64lt"]
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="17_8gu54"]
+[ext_resource type="Texture2D" uid="uid://b15ha0kqmkyul" path="res://sprite/fire floor.png" id="18_b6mum"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vepxd"]
 shader = ExtResource("4_vepxd")
@@ -96,8 +99,8 @@ animations = [{
 shader = ExtResource("4_sqff2")
 shader_parameter/luminance_cutoff = 0.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("5_sqff2")
-shader_parameter/display_texture = ExtResource("5_sqff2")
+shader_parameter/mask_texture = ExtResource("13_66erx")
+shader_parameter/display_texture = ExtResource("13_66erx")
 
 [sub_resource type="Animation" id="Animation_vepxd"]
 length = 0.001
@@ -190,6 +193,15 @@ shader_parameter/rota_speed = 1.0750005260624995
 shader_parameter/curve_ci = 0.28800001368
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sp6nx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r1g2l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nuq5y"]
+shader = ExtResource("16_i64lt")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.205
+shader_parameter/noise = SubResource("NoiseTexture2D_r1g2l")
 
 [node name="DontTakeTheMilk" type="Control" unique_id=1970666619]
 layout_mode = 3
@@ -352,6 +364,43 @@ autostart = true
 [node name="scene_manager" type="Node" parent="." unique_id=1334220049]
 script = ExtResource("3_oy6ec")
 switch_to_main_scene = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=735304556]
+clip_children = 2
+z_index = -42
+texture_filter = 1
+material = SubResource("ShaderMaterial_nuq5y")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -987.0
+offset_top = -740.0
+offset_right = 943.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0, 0.14117648, 1)
+theme_override_constants/outline_size = 216
+theme_override_fonts/normal_font = ExtResource("17_8gu54")
+theme_override_font_sizes/normal_font_size = 88
+bbcode_enabled = true
+text = "[wave]DONT TAKE THE SHAKE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="RichTextLabel" unique_id=789687377]
+modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 0
+offset_top = 64.0
+offset_right = 809.18115
+offset_bottom = 320.0
+scale = Vector2(2.4086077, 2.4086077)
+texture = ExtResource("18_b6mum")
+stretch_mode = 1
 
 [connection signal="area_entered" from="KING_HAND/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

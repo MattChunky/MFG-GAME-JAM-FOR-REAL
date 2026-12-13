@@ -13,8 +13,12 @@
 [ext_resource type="Script" uid="uid://bmbj0pt3inlsj" path="res://scripts/killzone.gd" id="9_5ar5r"]
 [ext_resource type="PackedScene" uid="uid://bfoywyml7kj5v" path="res://scenes/props/TIMER.tscn" id="11_6xcm2"]
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="12_pptr0"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="13_whlfp"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_5bbmo"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="15_pwy6k"]
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="14_v7jkl"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="15_pwy6k"]
+[ext_resource type="Texture2D" uid="uid://b15ha0kqmkyul" path="res://sprite/fire floor.png" id="15_xyxua"]
+[ext_resource type="AudioStream" uid="uid://dovrm3a31h7wd" path="res://audio/sfx/11325622-orchestra-hit-240475.mp3" id="16_pwy6k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -71,6 +75,15 @@ radius = 7.884115
 radius = 120.14991
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w1tb8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fk033"]
+shader = ExtResource("13_whlfp")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.205
+shader_parameter/noise = SubResource("NoiseTexture2D_w1tb8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_46h64"]
 shader = ExtResource("14_5bbmo")
@@ -199,6 +212,9 @@ shape = SubResource("CircleShape2D_5bbmo")
 shape = SubResource("CircleShape2D_pwy6k")
 disabled = true
 
+[node name="AudioStreamPlayer2D" parent="peppers/pepper" index="3" unique_id=1550542923]
+pitch_scale = 0.73
+
 [node name="pepper3" parent="peppers" unique_id=1744480434 instance=ExtResource("6_bvfnh")]
 position = Vector2(1657, 568)
 
@@ -259,12 +275,52 @@ visible = false
 [node name="TimerChunk15" parent="Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="14" unique_id=1961358838]
 visible = false
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Timer" unique_id=1810987051]
+clip_children = 2
+z_index = -4
+texture_filter = 1
+material = SubResource("ShaderMaterial_fk033")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 660.9254
+offset_top = 1359.3849
+offset_right = 3828.107
+offset_bottom = 2115.3848
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.65025514, 0.65025514)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0, 0.14117648, 1)
+theme_override_constants/outline_size = 338
+theme_override_fonts/normal_font = ExtResource("14_v7jkl")
+theme_override_font_sizes/normal_font_size = 211
+bbcode_enabled = true
+text = "FLICK THE PEPPERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Timer/RichTextLabel" unique_id=834844128]
+modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 0
+offset_left = 87.837524
+offset_top = -145.55988
+offset_right = 897.0187
+offset_bottom = 110.440125
+scale = Vector2(3.6888785, 3.6888785)
+texture = ExtResource("15_xyxua")
+stretch_mode = 1
+
 [node name="scene_manager" type="Node" parent="." unique_id=1227905480]
 script = ExtResource("12_pptr0")
 switch_to_main_scene = true
 scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1014883994]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1069194741]
 material = SubResource("ShaderMaterial_46h64")
@@ -279,6 +335,11 @@ mouse_filter = 2
 root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_6sbyv")
 autoplay = &"fadeout"
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=83895265]
+stream = ExtResource("16_pwy6k")
+volume_db = 2.115
+pitch_scale = 1.1
 
 [connection signal="area_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="blah blah blah, science science sience, ficker/Area2D" to="blah blah blah, science science sience, ficker" method="_on_area_2d_body_entered"]

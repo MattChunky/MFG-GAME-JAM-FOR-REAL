@@ -12,4 +12,6 @@ func _process(delta: float) -> void:
 
 
 func _on_animation_finished() -> void:
+	$"../CanvasLayer2/ColorRect/AnimationPlayer".play("fadein2")
+	await $"../CanvasLayer2/ColorRect/AnimationPlayer".animation_finished
 	get_tree().change_scene_to_file("res://scenes/EATING PLATE 1.tscn")

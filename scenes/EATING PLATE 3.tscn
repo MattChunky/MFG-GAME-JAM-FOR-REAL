@@ -10,7 +10,7 @@
 [ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="8_dhq1v"]
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="9_t7xyt"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_wrgfn"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="11_yflgk"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="11_mhv7a"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_dttaq"]
 frames = 2
@@ -39,8 +39,8 @@ shader_parameter/noise = SubResource("NoiseTexture2D_fcnqv")
 shader = ExtResource("10_wrgfn")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("11_yflgk")
-shader_parameter/display_texture = ExtResource("11_yflgk")
+shader_parameter/mask_texture = ExtResource("11_mhv7a")
+shader_parameter/display_texture = ExtResource("11_mhv7a")
 
 [sub_resource type="Animation" id="Animation_h7y7e"]
 length = 0.001
@@ -186,7 +186,6 @@ material = SubResource("ShaderMaterial_s3cep")
 script = ExtResource("9_t7xyt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642502731]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1380001218]
 material = SubResource("ShaderMaterial_e3c7n")

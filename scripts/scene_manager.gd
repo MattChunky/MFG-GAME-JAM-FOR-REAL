@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var spiceometer: float
+@export var spiceometer: float = 5.0
 @export var spice_speed: float
 
 const BUTTON_1 = preload("res://sprite/DONT-SCREAM/button1.png")

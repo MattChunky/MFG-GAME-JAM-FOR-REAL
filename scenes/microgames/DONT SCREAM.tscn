@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://5m4wb7ko85f1" path="res://sprite/DONT-SCREAM/_STAGE 2_2.png" id="6_lida2"]
 [ext_resource type="Script" uid="uid://cvo7lfherneab" path="res://scripts/guy_stages.gd" id="6_yuhqm"]
 [ext_resource type="Texture2D" uid="uid://ccumcgic0ttdk" path="res://sprite/DONT-SCREAM/_STAGE 3_1.png" id="7_miek6"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="7_rigw0"]
 [ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="8_py1b7"]
 [ext_resource type="Texture2D" uid="uid://bhy0f0v7bxrlu" path="res://sprite/DONT-SCREAM/_STAGE 3_2.png" id="8_qwpse"]
 [ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="9_b6trp"]
@@ -25,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://dmmlrcswyus1x" path="res://sprite/DONT-SCREAM/progress bar-fill.png" id="20_m2rag"]
 [ext_resource type="PackedScene" uid="uid://bfoywyml7kj5v" path="res://scenes/props/TIMER.tscn" id="21_0o3m3"]
 [ext_resource type="Texture2D" uid="uid://b6o7cs7ci4txv" path="res://sprite/DONT-SCREAM/progress_bar_bg.png" id="23_m2rag"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="23_t60sw"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="24_m2rag"]
+[ext_resource type="Texture2D" uid="uid://b15ha0kqmkyul" path="res://sprite/fire floor.png" id="24_vjbux"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_geewr"]
 animations = [{
@@ -84,12 +86,21 @@ shader_parameter/scrolling_speed = 0.05
 shader_parameter/enable_palette_cycling = false
 shader_parameter/palette_speed = 0.115
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tt7m1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fw46x"]
+shader = ExtResource("23_t60sw")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.205
+shader_parameter/noise = SubResource("NoiseTexture2D_tt7m1")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ymb2h"]
 shader = ExtResource("11_ymb2h")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("7_rigw0")
-shader_parameter/display_texture = ExtResource("7_rigw0")
+shader_parameter/mask_texture = ExtResource("24_m2rag")
+shader_parameter/display_texture = ExtResource("24_m2rag")
 
 [sub_resource type="Animation" id="Animation_h7y7e"]
 length = 0.001
@@ -422,7 +433,45 @@ scale = Vector2(1.0031594, 1.0420519)
 [node name="TimerChunk" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="0" unique_id=1378537745]
 modulate = Color(1, 1, 1, 1)
 
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer2" unique_id=352968669]
+clip_children = 2
+z_index = -1
+texture_filter = 1
+material = SubResource("ShaderMaterial_fw46x")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 161.0
+offset_top = -302.0
+offset_right = 2111.0
+offset_bottom = 454.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4078915, 0.4078915)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0, 0.14117648, 1)
+theme_override_constants/outline_size = 338
+theme_override_fonts/normal_font = ExtResource("14_f51th")
+theme_override_font_sizes/normal_font_size = 211
+bbcode_enabled = true
+text = "[wave]LOCK IN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/RichTextLabel" unique_id=1326801848]
+modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 0
+offset_top = 56.387543
+offset_right = 809.18115
+offset_bottom = 312.38754
+scale = Vector2(2.4086077, 2.4086077)
+texture = ExtResource("24_vjbux")
+stretch_mode = 1
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2026388322]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1911387115]
 material = SubResource("ShaderMaterial_ymb2h")

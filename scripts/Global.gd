@@ -3,6 +3,7 @@ extends Node
 var minigame_won: bool
 var minigames_won: int
 var current_stage: int = 0
+var current_stage_in_game: int = 1
 const MAX_STAGES: int = 11
 var QTE_score: int
 #var lives:= 4
@@ -33,6 +34,14 @@ func _add_score_QTE():
 
 func win_minigame() -> void:
 	current_stage = current_stage + 1
+	if current_stage_in_game == 1:
+		current_stage_in_game = 5
+	elif current_stage_in_game == 5:
+		current_stage_in_game = 7
+	elif current_stage_in_game == 7:
+		current_stage_in_game = 10
+	elif current_stage_in_game == 10:
+		current_stage_in_game = 11
 func lose_minigame() -> void:
 	pass
 	#lives -= 1

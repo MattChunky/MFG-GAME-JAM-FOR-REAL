@@ -10,7 +10,7 @@
 [ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="8_7rysf"]
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="9_upw15"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_aijsg"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="11_wmwuq"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="11_kemjs"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_dttaq"]
 frames = 2
@@ -39,8 +39,8 @@ shader_parameter/noise = SubResource("NoiseTexture2D_fcnqv")
 shader = ExtResource("10_aijsg")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("11_wmwuq")
-shader_parameter/display_texture = ExtResource("11_wmwuq")
+shader_parameter/mask_texture = ExtResource("11_kemjs")
+shader_parameter/display_texture = ExtResource("11_kemjs")
 
 [sub_resource type="Animation" id="Animation_h7y7e"]
 length = 0.001

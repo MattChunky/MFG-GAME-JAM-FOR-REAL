@@ -15,9 +15,12 @@
 [ext_resource type="Script" uid="uid://fprsko0erdkg" path="res://scripts/flame.gd" id="10_pt2bv"]
 [ext_resource type="Script" uid="uid://y63oeo00j75c" path="res://scripts/ice_cube.gd" id="13_0wyng"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_fh15u"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="15_0wyng"]
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="15_e3tdt"]
 [ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="16_spvt8"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="17_kr0dd"]
+[ext_resource type="AudioStream" uid="uid://dlfpc7j0mbdw" path="res://audio/freesound_community-music-box-69223.mp3" id="19_kr0dd"]
 [ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="19_spvt8"]
+[ext_resource type="AudioStream" uid="uid://bi5k2quf6iitm" path="res://audio/maxhammarback-fire-sound-efftect-21991.mp3" id="20_kr0dd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hc5mn"]
 shader = ExtResource("1_tigqt")
@@ -106,6 +109,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wyng"]
 size = Vector2(128.25659, 166.61755)
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kwvri"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f025e"]
+shader = ExtResource("19_spvt8")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.205
+shader_parameter/noise = SubResource("NoiseTexture2D_kwvri")
+
 [sub_resource type="Gradient" id="Gradient_7numd"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fcnqv"]
@@ -134,8 +146,8 @@ size = Vector2(7624, 122)
 shader = ExtResource("14_fh15u")
 shader_parameter/luminance_cutoff = 0.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("15_0wyng")
-shader_parameter/display_texture = ExtResource("15_0wyng")
+shader_parameter/mask_texture = ExtResource("17_kr0dd")
+shader_parameter/display_texture = ExtResource("17_kr0dd")
 
 [sub_resource type="Animation" id="Animation_vepxd"]
 length = 0.001
@@ -422,6 +434,41 @@ position = Vector2(-10.769531, 11.512146)
 scale = Vector2(1.0000005, 1.0000005)
 shape = SubResource("RectangleShape2D_0wyng")
 
+[node name="RichTextLabel" type="RichTextLabel" parent="flame track" unique_id=179629628]
+clip_children = 2
+z_index = -15
+texture_filter = 1
+material = SubResource("ShaderMaterial_f025e")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 814.0
+offset_top = 127.0
+offset_right = 2764.0
+offset_bottom = 883.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0, 0.14117648, 1)
+theme_override_constants/outline_size = 338
+theme_override_fonts/normal_font = ExtResource("15_e3tdt")
+theme_override_font_sizes/normal_font_size = 88
+bbcode_enabled = true
+text = "[wave]DODGE THE FIRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="flame track/RichTextLabel" unique_id=1050633070]
+modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 0
+offset_right = 809.18115
+offset_bottom = 256.0
+scale = Vector2(2.4086077, 2.4086077)
+texture = ExtResource("5_pwuu1")
+stretch_mode = 1
+
 [node name="AnimatedSprite2D3" type="TextureRect" parent="." unique_id=1415457014]
 clip_children = 2
 z_index = 2
@@ -517,6 +564,14 @@ material = SubResource("ShaderMaterial_o8nig")
 offset_right = 612.0
 offset_bottom = 552.0
 texture = SubResource("NoiseTexture2D_f025e")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=855238379]
+stream = ExtResource("19_kr0dd")
+autoplay = true
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=884525698]
+stream = ExtResource("20_kr0dd")
+autoplay = true
 
 [connection signal="area_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_body_entered"]

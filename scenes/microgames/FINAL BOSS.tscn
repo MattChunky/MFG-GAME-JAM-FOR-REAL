@@ -2,13 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://psv5ud7042b6" path="res://scenes/props/plate.tscn" id="1_6gvnf"]
 [ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="7_8e625"]
+[ext_resource type="Texture2D" uid="uid://b15ha0kqmkyul" path="res://sprite/fire floor.png" id="7_o7k4a"]
 [ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="7_vs1i8"]
 [ext_resource type="Script" uid="uid://di2gk6s3t8mce" path="res://scripts/level_timer.gd" id="8_ol33m"]
 [ext_resource type="Script" uid="uid://q1xmc45yn8xy" path="res://scripts/plate_count.gd" id="9_5e80s"]
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="9_pr3k0"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_dfsgt"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="11_5e80s"]
 [ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="12_h2t65"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="13_1p7o0"]
 [ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="14_cpdic"]
 [ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="15_1p7o0"]
 [ext_resource type="Texture2D" uid="uid://5eheur330e1i" path="res://sprite/bell1.png" id="15_8e625"]
@@ -17,6 +18,15 @@
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="17_1p7o0"]
 [ext_resource type="Script" uid="uid://baxc68bok0gvt" path="res://scripts/ASDASDASDASDASD.gd" id="17_mngh5"]
 [ext_resource type="AudioStream" uid="uid://dojwb8b6eeemu" path="res://audio/sfx/FINALE/freesound_community-reception-bell-14620.mp3" id="17_o7k4a"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w1tb8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mngh5"]
+shader = ExtResource("7_8e625")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 3.205
+shader_parameter/noise = SubResource("NoiseTexture2D_w1tb8")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_g4v7s"]
 frames = 2
@@ -45,8 +55,8 @@ shader_parameter/noise = SubResource("NoiseTexture2D_8e625")
 shader = ExtResource("10_dfsgt")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("11_5e80s")
-shader_parameter/display_texture = ExtResource("11_5e80s")
+shader_parameter/mask_texture = ExtResource("13_1p7o0")
+shader_parameter/display_texture = ExtResource("13_1p7o0")
 
 [sub_resource type="Animation" id="Animation_vepxd"]
 length = 0.001
@@ -144,6 +154,47 @@ shader_parameter/palette_speed = 0.115
 
 [node name="Node2D" type="Node2D" unique_id=1474217586]
 
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1308775797]
+layer = -1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer3" unique_id=657736388]
+clip_children = 2
+z_index = -223
+texture_filter = 1
+material = SubResource("ShaderMaterial_mngh5")
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -995.0
+offset_top = -788.0
+offset_right = 2172.1816
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.65025514, 0.65025514)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05490196, 0, 0.14117648, 1)
+theme_override_constants/outline_size = 338
+theme_override_fonts/normal_font = ExtResource("7_vs1i8")
+theme_override_font_sizes/normal_font_size = 211
+bbcode_enabled = true
+text = "DOWN 10 PLATES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer3/RichTextLabel" unique_id=591538678]
+modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 0
+offset_left = 87.837524
+offset_top = -145.55988
+offset_right = 897.0187
+offset_bottom = 110.440125
+scale = Vector2(3.6888785, 3.6888785)
+texture = ExtResource("7_o7k4a")
+stretch_mode = 1
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1088818574]
 
 [node name="Button" type="Button" parent="CanvasLayer2" unique_id=371191943]
@@ -215,6 +266,7 @@ scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=408924566]
 layer = 49
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=39830123]
 z_index = 769
@@ -239,7 +291,7 @@ offset_bottom = 552.0
 texture = SubResource("NoiseTexture2D_o7k4a")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1000299874]
-z_index = -131
+z_index = -147
 texture_filter = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_o7k4a")

@@ -7,8 +7,11 @@
 [ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="4_7muh6"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="5_dun70"]
 [ext_resource type="Texture2D" uid="uid://d3dpkmmpkxwnk" path="res://sprite/dislay.png" id="5_e2npb"]
-[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="5_h7y7e"]
+[ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="7_e2npb"]
 [ext_resource type="Texture2D" uid="uid://6npbfbrs031l" path="res://sprite/KNOB.png" id="8_e2npb"]
+[ext_resource type="AudioStream" uid="uid://dnqjxddrqi4dl" path="res://audio/sfx/FINALE/freesound_community-egg_timer-78459.mp3" id="9_do80i"]
+[ext_resource type="AudioStream" uid="uid://dovrm3a31h7wd" path="res://audio/sfx/11325622-orchestra-hit-240475.mp3" id="10_g8hqa"]
+[ext_resource type="AudioStream" uid="uid://wqje5uh3xg0p" path="res://audio/sfx/freesound_community-bicycle-wheel-spinning-49716.mp3" id="10_iyf2d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_do80i"]
 shader = ExtResource("2_7muh6")
@@ -28,8 +31,8 @@ shader_parameter/palette_speed = 0.115
 shader = ExtResource("5_dun70")
 shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
-shader_parameter/mask_texture = ExtResource("5_h7y7e")
-shader_parameter/display_texture = ExtResource("5_h7y7e")
+shader_parameter/mask_texture = ExtResource("7_e2npb")
+shader_parameter/display_texture = ExtResource("7_e2npb")
 
 [sub_resource type="Animation" id="Animation_e2npb"]
 length = 0.001
@@ -118,6 +121,7 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_yym4i"]
 resource_name = "1"
+length = 1.63
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -125,7 +129,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.26666668, 0.8666667),
+"times": PackedFloat32Array(1.2333333, 1.5333334),
 "transitions": PackedFloat32Array(0.14865194, 1),
 "update": 0,
 "values": [-0.4886921905584123, 0.0]
@@ -137,14 +141,39 @@ tracks/1/path = NodePath(".:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.23333333, 0.36666667, 0.8),
+"times": PackedFloat32Array(1.2, 1.3333334, 1.4666667),
 "transitions": PackedFloat32Array(0.13869615, 0.13869615, 0.13869615),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448), Vector2(3.195, 3.195), Vector2(3.1048448, 3.1048448)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.93333334, 1.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.06666667, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_do80i"]
 resource_name = "10"
+length = 1.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -152,7 +181,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.19333334, 0.7867),
+"times": PackedFloat32Array(1.2666668, 1.5933666),
 "transitions": PackedFloat32Array(0.14865194, 1),
 "update": 0,
 "values": [3.595378259108319, 5.29707427980279]
@@ -164,15 +193,39 @@ tracks/1/path = NodePath(".:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.16, 0.29333335, 0.7266667),
+"times": PackedFloat32Array(1.2333333, 1.3666668, 1.5333333),
 "transitions": PackedFloat32Array(0.13869615, 0.13869615, 0.13869615),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448), Vector2(3.195, 3.195), Vector2(3.1048448, 3.1048448)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.2333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_g8hqa"]
 resource_name = "11"
-length = 4.795
+length = 3.27
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -180,10 +233,10 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.03333336, 0.13, 0.21, 0.3066666, 0.37, 0.46666664, 0.5, 0.59666663, 0.64, 0.7366666, 0.83, 0.9266666, 1, 1.0966666, 1.15, 1.2466667, 1.33, 1.4266667),
-"transitions": PackedFloat32Array(1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001),
+"times": PackedFloat32Array(0.03333336, 0.13, 0.21, 0.3066666, 0.37, 0.46666664, 0.5, 0.59666663, 0.64, 0.7366666, 0.83, 0.9266666, 1, 1.0966666, 1.15, 1.2466667, 1.33, 1.4266667, 1.46, 1.5566666, 1.6366667, 1.7333333, 1.7966666, 1.8933333, 1.9266667, 2.0233333, 2.0666666, 2.1633334, 2.2566667, 2.3533332, 2.4266667, 2.5233333, 2.5766666, 2.6733334, 2.7566667, 2.8533335),
+"transitions": PackedFloat32Array(1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001),
 "update": 0,
-"values": [10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 5.497787143782138]
+"values": [10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 5.497787143782138, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 5.497787143782138]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -192,14 +245,63 @@ tracks/1/path = NodePath(".:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1.4, 1.5333333, 1.7),
+"times": PackedFloat32Array(2.9, 3.0333335, 3.2),
 "transitions": PackedFloat32Array(0.050765686, 0.050765686, 0.13869615),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448), Vector2(4.265, 4.265), Vector2(3.1048448, 3.1048448)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.1666666, 2.0333333, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D2:pitch_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.1666666, 2.0333333, 2.8666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1.5, 1.8, 1.97]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer2D3:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_iyf2d"]
 resource_name = "2"
+length = 1.625
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -207,7 +309,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.23333335, 0.8333333),
+"times": PackedFloat32Array(1.2333333, 1.5333333),
 "transitions": PackedFloat32Array(0.14865194, 1),
 "update": 0,
 "values": [0.0, 1.457349925415265]
@@ -219,14 +321,51 @@ tracks/1/path = NodePath(".:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.2, 0.33333334, 0.76666665),
+"times": PackedFloat32Array(1.2, 1.3333334, 1.4666667),
 "transitions": PackedFloat32Array(0.13869615, 0.13869615, 0.13869615),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448), Vector2(3.195, 3.195), Vector2(3.1048448, 3.1048448)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D3:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_rj8em"]
 resource_name = "7"
+length = 1.575
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -234,7 +373,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.17333335, 0.76666665),
+"times": PackedFloat32Array(1.2, 1.5266666),
 "transitions": PackedFloat32Array(0.14865194, 1),
 "update": 0,
 "values": [1.457349925415265, 3.595378259108319]
@@ -246,10 +385,34 @@ tracks/1/path = NodePath(".:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.14, 0.27333334, 0.70666665),
+"times": PackedFloat32Array(1.1666666, 1.3, 1.4666667),
 "transitions": PackedFloat32Array(0.13869615, 0.13869615, 0.13869615),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448), Vector2(3.195, 3.195), Vector2(3.1048448, 3.1048448)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.0666667, 1.5333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_swlcb"]
@@ -277,6 +440,54 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(3.1048448, 3.1048448)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer2D2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D2:pitch_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.45]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer2D3:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mm40f"]
@@ -327,6 +538,7 @@ texture = ExtResource("3_7muh6")
 metadata/_edit_use_anchors_ = true
 
 [node name="TEXT2" type="RichTextLabel" parent="CanvasLayer" unique_id=818015220]
+visible = false
 texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -403,6 +615,21 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/AnimatedSprite2D" unique_id=1340146091]
 libraries/ = SubResource("AnimationLibrary_mm40f")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="CanvasLayer/AnimatedSprite2D" unique_id=1965107915]
+stream = ExtResource("9_do80i")
+volume_db = 24.0
+pitch_scale = 1.2
+
+[node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="CanvasLayer/AnimatedSprite2D" unique_id=448170808]
+stream = ExtResource("10_iyf2d")
+volume_db = 24.0
+pitch_scale = 1.2
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="CanvasLayer/AnimatedSprite2D" unique_id=1062483694]
+stream = ExtResource("10_g8hqa")
+volume_db = 5.509
+pitch_scale = 1.45
 
 [node name="scene_manager" type="Node" parent="." unique_id=769073892]
 script = ExtResource("3_f6l66")
