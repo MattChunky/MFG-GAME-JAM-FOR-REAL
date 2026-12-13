@@ -5,9 +5,10 @@ extends Node2D
 func _ready() -> void:
 	$CanvasLayer/TEXT2.text = "[shake] [wave]" + str(Global.minigames_won)
 	if Global.minigame_won == true:
-		$CanvasLayer/TEXT.text = "[shake] [wave] you won you cool perosn"
+		$CanvasLayer/TEXT.text = "[shake] [wave] PLATE CLEAN"
 	else:
-		$CanvasLayer/TEXT.text = "[shake] [wave] you lost you loser"
+		$CanvasLayer/TEXT.text = "[shake] [wave] TRY AGAIN"
+		
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

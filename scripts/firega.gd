@@ -13,9 +13,10 @@ func _process(delta: float) -> void:
 		Global.minigame_won = false
 		already_did_death = true
 		await get_tree().create_timer(1.0).timeout
-		$scene_manager._switch_scenes()
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 	if $fairy.chill_guy == true and !already_did_chill:
 		Global.minigame_won = true
+		Global.win_minigame()
 		already_did_chill = true
 		await get_tree().create_timer(1.0).timeout
-		$scene_manager._switch_scenes()
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")

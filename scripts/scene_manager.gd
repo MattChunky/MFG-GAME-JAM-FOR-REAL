@@ -41,10 +41,10 @@ func _on_spice_timeout() -> void:
 	#spiceometer += .01
 
 	
-	spiceometer += 0.02
+	spiceometer += 0.01
 	
 	if $spice.wait_time < 0.01:
-		$spice.wait_time = .01
+		$spice.wait_time = .02
 	else:
 		$spice.wait_time -= spice_speed
 	
@@ -79,5 +79,7 @@ func _on_button_button_up() -> void:
 
 func _on_actual_timer_timeout() -> void:
 	if Global.minigame_won == true:
+		Global.win_minigame()
 		Global.minigames_won +=1
-	$scene_manager._switch_scenes()
+	get_tree().change_scene_to_file("res://scenes/main_home.tscn")
+	

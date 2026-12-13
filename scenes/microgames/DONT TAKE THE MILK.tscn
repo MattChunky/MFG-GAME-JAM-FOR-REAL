@@ -205,11 +205,6 @@ script = ExtResource("1_7kr1k")
 [node name="SCORE MANAGER" type="Node" parent="." unique_id=1404258308]
 script = ExtResource("2_n8e1o")
 
-[node name="scene_manager" type="Node" parent="." unique_id=815485086]
-script = ExtResource("3_oy6ec")
-switch_to_main_scene = true
-scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
-
 [node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=548343924]
 layer = -1
 
@@ -353,6 +348,10 @@ texture = SubResource("NoiseTexture2D_sp6nx")
 
 [node name="Timer" type="Timer" parent="." unique_id=380271844]
 autostart = true
+
+[node name="scene_manager" type="Node" parent="." unique_id=1334220049]
+script = ExtResource("3_oy6ec")
+switch_to_main_scene = true
 
 [connection signal="area_entered" from="KING_HAND/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

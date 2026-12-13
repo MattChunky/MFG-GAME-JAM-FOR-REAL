@@ -5,7 +5,7 @@ var minigames_won: int
 var current_stage: int = 0
 const MAX_STAGES: int = 11
 var QTE_score: int
-var lives:= 4
+#var lives:= 4
 #const STAGES:= [
 	#{"count": 2, "speed": 1.0}, 
 	#{"count": 3, "speed": 1.3},
@@ -21,17 +21,20 @@ var lives:= 4
 #]
 
 const MICROGAMES: Array[PackedScene] = [
-	preload("res://scenes/microgames/DONT SCREAM.tscn"),
-	preload("res://scenes/microgames/DONT TAKE THE MILK.tscn"),
+	preload("res://scenes/EATING PLATE 1.tscn"),
+	preload("res://scenes/EATING PLATE 2.tscn"),
+	preload("res://scenes/EATING PLATE 3.tscn"),
+	preload("res://scenes/EATING PLATE 4.tscn"),
+	preload("res://scenes/microgames/FINAL BOSS.tscn")
+	
 ]
 func _add_score_QTE():
 	QTE_score += 1 
 
 func win_minigame() -> void:
-	current_stage = mini(current_stage + 1, MAX_STAGES - 1)
-	Engine.time_scale += 0.1
-	print("time changed")
+	current_stage = current_stage + 1
 func lose_minigame() -> void:
-	lives -= 1
+	pass
+	#lives -= 1
 func reset_run() -> void:
 	current_stage = 0

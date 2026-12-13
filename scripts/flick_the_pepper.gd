@@ -14,6 +14,8 @@ func _process(delta: float) -> void:
 func _on_actual_timer_timeout() -> void:
 	if $peppers.get_child_count() < 1:
 		Global.minigame_won = true
+		Global.win_minigame()
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 	else:
 		Global.minigame_won = false
-	$scene_manager._switch_scenes()
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")

@@ -42,7 +42,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
-radius = 38.511337
+radius = 52.601143
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8tdg8"]
 shader = ExtResource("5_bvfnh")
@@ -57,6 +57,18 @@ shader_parameter/scroll_direction = Vector2(0, 0.5)
 shader_parameter/scrolling_speed = 0.05
 shader_parameter/enable_palette_cycling = false
 shader_parameter/palette_speed = 0.115
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5bbmo"]
+radius = 7.884115
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pwy6k"]
+radius = 120.14991
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xyxua"]
+radius = 7.884115
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fk033"]
+radius = 120.14991
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
@@ -178,22 +190,26 @@ texture = ExtResource("6_7cyp0")
 script = ExtResource("7_8tdg8")
 
 [node name="pepper" parent="peppers" unique_id=1844169938 instance=ExtResource("6_bvfnh")]
-position = Vector2(927, 188)
+position = Vector2(986, 179)
+
+[node name="CollisionShape2D" parent="peppers/pepper" index="0" unique_id=831975612]
+shape = SubResource("CircleShape2D_5bbmo")
 
 [node name="killzone_collision" parent="peppers/pepper" index="2" unique_id=1855580084]
+shape = SubResource("CircleShape2D_pwy6k")
 disabled = true
 
-[node name="pepper2" parent="peppers" unique_id=1567087036 instance=ExtResource("6_bvfnh")]
-position = Vector2(1745, 815)
-
 [node name="pepper3" parent="peppers" unique_id=1744480434 instance=ExtResource("6_bvfnh")]
-position = Vector2(571, 898)
-
-[node name="pepper4" parent="peppers" unique_id=956597306 instance=ExtResource("6_bvfnh")]
-position = Vector2(1430, 273)
+position = Vector2(1657, 568)
 
 [node name="pepper5" parent="peppers" unique_id=1502488270 instance=ExtResource("6_bvfnh")]
-position = Vector2(194, 566)
+position = Vector2(298, 541)
+
+[node name="CollisionShape2D" parent="peppers/pepper5" index="0" unique_id=831975612]
+shape = SubResource("CircleShape2D_xyxua")
+
+[node name="killzone_collision" parent="peppers/pepper5" index="2" unique_id=1855580084]
+shape = SubResource("CircleShape2D_fk033")
 
 [node name="killzone" type="Area2D" parent="." unique_id=1620855514]
 position = Vector2(41, 1483)
@@ -272,4 +288,6 @@ autoplay = &"fadeout"
 [connection signal="timeout" from="Timer/actual_timer" to="." method="_on_actual_timer_timeout"]
 
 [editable path="peppers/pepper"]
+[editable path="peppers/pepper3"]
+[editable path="peppers/pepper5"]
 [editable path="Timer"]

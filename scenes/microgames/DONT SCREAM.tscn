@@ -394,11 +394,6 @@ texture = ExtResource("20_m2rag")
 wait_time = 0.05
 autostart = true
 
-[node name="scene_manager" type="Node" parent="." unique_id=1382626934]
-script = ExtResource("11_vi8mm")
-switch_to_main_scene = true
-scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
-
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1480716178]
 
 [node name="Timer" parent="CanvasLayer2" unique_id=1891717364 instance=ExtResource("21_0o3m3")]
@@ -442,6 +437,10 @@ mouse_filter = 2
 root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_py1b7")
 autoplay = &"fadeout"
+
+[node name="scene_manager" type="Node" parent="." unique_id=187771144]
+script = ExtResource("11_vi8mm")
+switch_to_main_scene = true
 
 [connection signal="button_down" from="CanvasModulate/button" to="." method="_on_button_button_down"]
 [connection signal="button_up" from="CanvasModulate/button" to="." method="_on_button_button_up"]

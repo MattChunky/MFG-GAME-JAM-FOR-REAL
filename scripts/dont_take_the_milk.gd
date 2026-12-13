@@ -45,7 +45,7 @@ func _on_timer_timeout() -> void:
 			Global.minigame_won = true
 			Global.minigames_won +=1
 			Global.win_minigame()
-		$scene_manager._switch_scenes()
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 		timer.stop()
 		return
 	
@@ -71,4 +71,4 @@ func _process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	area_colliding = true
 	Global.minigame_won = false
-	$scene_manager._switch_scenes()
+	get_tree().change_scene_to_file("res://scenes/main_home.tscn")

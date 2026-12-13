@@ -17,7 +17,6 @@
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="14_fh15u"]
 [ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="15_0wyng"]
 [ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="16_spvt8"]
-[ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="17_fh15u"]
 [ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="19_spvt8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hc5mn"]
@@ -518,11 +517,6 @@ material = SubResource("ShaderMaterial_o8nig")
 offset_right = 612.0
 offset_bottom = 552.0
 texture = SubResource("NoiseTexture2D_f025e")
-
-[node name="scene_manager" type="Node" parent="." unique_id=754955623]
-script = ExtResource("17_fh15u")
-switch_to_main_scene = true
-scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [connection signal="area_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="fairy/Area2D" to="fairy" method="_on_area_2d_body_entered"]

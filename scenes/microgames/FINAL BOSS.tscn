@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c3lvfrb4qjmae" path="res://sprite/bell2.png" id="16_1p7o0"]
 [ext_resource type="Script" uid="uid://dpem8nqkxqx7s" path="res://scripts/bell.gd" id="16_o7k4a"]
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="17_1p7o0"]
+[ext_resource type="Script" uid="uid://baxc68bok0gvt" path="res://scripts/ASDASDASDASDASD.gd" id="17_mngh5"]
 [ext_resource type="AudioStream" uid="uid://dojwb8b6eeemu" path="res://audio/sfx/FINALE/freesound_community-reception-bell-14620.mp3" id="17_o7k4a"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_g4v7s"]
@@ -29,7 +30,7 @@ frame_1/duration = 1.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8e625"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcnqv"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8e625"]
 noise = SubResource("FastNoiseLite_8e625")
 color_ramp = SubResource("Gradient_1p7o0")
 
@@ -38,11 +39,11 @@ shader = ExtResource("7_8e625")
 shader_parameter/scale = Vector2(1, 1)
 shader_parameter/strength = 0.1
 shader_parameter/fps = 6.46
-shader_parameter/noise = SubResource("NoiseTexture2D_fcnqv")
+shader_parameter/noise = SubResource("NoiseTexture2D_8e625")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cpdic"]
 shader = ExtResource("10_dfsgt")
-shader_parameter/luminance_cutoff = 0.0
+shader_parameter/luminance_cutoff = 1.0
 shader_parameter/invert = true
 shader_parameter/mask_texture = ExtResource("11_5e80s")
 shader_parameter/display_texture = ExtResource("11_5e80s")
@@ -52,26 +53,14 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/path = NodePath("CanvasLayer2/ColorRect:material:shader_parameter/luminance_cutoff")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-2.0]
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_ohnit"]
@@ -266,7 +255,12 @@ grow_vertical = 2
 scale = Vector2(5.408932, 2.0248675)
 texture = ExtResource("15_1p7o0")
 
+[node name="Timer2" type="Timer" parent="." unique_id=2810349]
+wait_time = 3.0
+script = ExtResource("17_mngh5")
+
 [connection signal="pressed" from="CanvasLayer2/Button" to="CanvasLayer2/Button" method="_on_pressed"]
 [connection signal="timeout" from="Timer" to="level timer" method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="Timer2" method="_on_timeout"]
 
 [editable path="plate"]

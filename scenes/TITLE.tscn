@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://s8ms6xx5ljjl"]
+
+[ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="1_qsqn0"]
+[ext_resource type="Texture2D" uid="uid://c8yx2jvykn4uh" path="res://sprite/Screenshot 2026-12-13 020452.png" id="2_qk2ni"]
+[ext_resource type="Script" uid="uid://cr8dx4qtwbhy8" path="res://scenes/title_screen.gd" id="3_21qha"]
+
+[node name="Node2D" type="CanvasLayer" unique_id=1513072669]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1560913235]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -818.0
+offset_top = -559.0
+offset_right = 818.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_qsqn0")
+theme_override_font_sizes/normal_font_size = 172
+text = "SPICY CHICKEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=520914773]
+offset_left = 478.0
+offset_top = 634.0
+offset_right = 1422.0
+offset_bottom = 859.0
+icon = ExtResource("2_qk2ni")
+script = ExtResource("3_21qha")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

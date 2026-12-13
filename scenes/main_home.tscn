@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="3_f6l66"]
 [ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="4_7muh6"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="5_dun70"]
+[ext_resource type="Texture2D" uid="uid://d3dpkmmpkxwnk" path="res://sprite/dislay.png" id="5_e2npb"]
 [ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="5_h7y7e"]
-[ext_resource type="Texture2D" uid="uid://dq48rfgh4htbs" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182254.png" id="5_yym4i"]
 [ext_resource type="Texture2D" uid="uid://6npbfbrs031l" path="res://sprite/KNOB.png" id="8_e2npb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_do80i"]
@@ -183,7 +183,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.03333336, 0.13, 0.21, 0.3066666, 0.37, 0.46666664, 0.5, 0.59666663, 0.64, 0.7366666, 0.83, 0.9266666, 1, 1.0966666, 1.15, 1.2466667, 1.33, 1.4266667),
 "transitions": PackedFloat32Array(1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001, 1.0000001),
 "update": 0,
-"values": [10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 4.34586983746588, 10.332349171806431, 5.497787143782138]
+"values": [10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 4.34586983746588, 10.332349171806433, 5.497787143782138]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -326,26 +326,6 @@ grow_vertical = 2
 texture = ExtResource("3_7muh6")
 metadata/_edit_use_anchors_ = true
 
-[node name="TEXT" type="RichTextLabel" parent="CanvasLayer" unique_id=1000258366]
-texture_filter = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -684.0
-offset_right = 684.0
-offset_bottom = 315.0
-grow_horizontal = 2
-theme_override_colors/default_color = Color(1, 0, 0.23529412, 1)
-theme_override_colors/font_outline_color = Color(0.15901992, 0, 0.1756613, 1)
-theme_override_constants/outline_size = 144
-theme_override_fonts/normal_font = ExtResource("4_7muh6")
-theme_override_font_sizes/normal_font_size = 80
-bbcode_enabled = true
-text = "[shake] [wave] you lost you loser"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
 [node name="TEXT2" type="RichTextLabel" parent="CanvasLayer" unique_id=818015220]
 texture_filter = 1
 anchors_preset = 5
@@ -368,17 +348,37 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="FREDY" type="TextureRect" parent="CanvasLayer" unique_id=1458232710]
-visible = false
-offset_left = 761.0
-offset_top = 388.0
-offset_right = 1154.0
-offset_bottom = 905.0
-scale = Vector2(1.2146046, 1.2146046)
-texture = ExtResource("5_yym4i")
+texture_filter = 1
+offset_left = 323.0
+offset_top = -177.0
+offset_right = 579.0
+offset_bottom = 79.0
+scale = Vector2(5.113431, 2.6680481)
+texture = ExtResource("5_e2npb")
+metadata/_edit_use_anchors_ = true
+
+[node name="TEXT" type="RichTextLabel" parent="CanvasLayer" unique_id=1000258366]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -695.0
+offset_top = 11.0
+offset_right = 673.0
+offset_bottom = 326.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 0, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.15901992, 0, 0.1756613, 1)
+theme_override_constants/outline_size = 144
+theme_override_fonts/normal_font = ExtResource("4_7muh6")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[shake] [wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=687847008]
-visible = false
 z_index = 340
 texture_filter = 1
 material = SubResource("ShaderMaterial_g4v7s")
@@ -404,9 +404,9 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/AnimatedSprite2D" unique_id=1340146091]
 libraries/ = SubResource("AnimationLibrary_mm40f")
 
-[node name="scene_manager" type="Node" parent="." unique_id=22622343]
+[node name="scene_manager" type="Node" parent="." unique_id=769073892]
 script = ExtResource("3_f6l66")
 switch_to_random_minigame = true
-scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn", "res://scenes/microgames/DONT TAKE THE MILK.tscn"])
+scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

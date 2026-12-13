@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://1cqb3k4sfxgm"]
+
+[ext_resource type="Texture2D" uid="uid://djo1vh11dwq1f" path="res://sprite/starburst.png" id="1_6enxp"]
+[ext_resource type="Script" uid="uid://duu4lppjhwv84" path="res://scripts/money_bill_spawn.gd" id="1_u2jyq"]
+[ext_resource type="Texture2D" uid="uid://c3pokg7kkix47" path="res://sprite/ending.png" id="1_wg4ld"]
+[ext_resource type="Script" uid="uid://clsuejmy5nq8h" path="res://scripts/spinny wheee.gd" id="2_0t34t"]
+[ext_resource type="PackedScene" uid="uid://dbmohar0ppf8l" path="res://scenes/props/money_bill.tscn" id="5_u2jyq"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="6_5rx3a"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="7_w5qeb"]
+[ext_resource type="Shader" uid="uid://ghpul81xhau8" path="res://extras/shaders/star.gdshader" id="8_l005i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6enxp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wg4ld")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_0t34t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lcsh4"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u2jyq"]
+_data = {
+&"RESET": SubResource("Animation_0t34t"),
+&"fade_in": SubResource("Animation_lcsh4")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7qcl"]
+shader = ExtResource("6_5rx3a")
+shader_parameter/luminance_cutoff = 1.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("7_w5qeb")
+shader_parameter/display_texture = ExtResource("7_w5qeb")
+
+[sub_resource type="Animation" id="Animation_vepxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer2/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ohnit"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_qoynh"]
+resource_name = "fadein1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer2/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4nij6"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_5rx3a"]
+resource_name = "fadout1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer2/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_66erx"]
+resource_name = "shing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.46666667, 0.74, 0.96666664),
+"transitions": PackedFloat32Array(0.93303305, 1.0352651, 1.0352651, 0.73204166),
+"update": 0,
+"values": [-2.0, 2.0, 2.0, -2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lbf5d"]
+_data = {
+&"RESET": SubResource("Animation_vepxd"),
+&"fadein": SubResource("Animation_ohnit"),
+&"fadein1": SubResource("Animation_qoynh"),
+&"fadeout": SubResource("Animation_4nij6"),
+&"fadout1": SubResource("Animation_5rx3a"),
+&"shing": SubResource("Animation_66erx")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyrfl"]
+shader = ExtResource("8_l005i")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/alpha = -2.0
+shader_parameter/shney_disperse = 4.3000002035514795
+shader_parameter/shney_speed = 0.0010000000475
+shader_parameter/twist_speed = 1.0
+shader_parameter/rota_speed = 1.0750005260624995
+shader_parameter/curve_ci = 0.28800001368
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_58ukk"]
+
+[node name="Node2D" type="Node2D" unique_id=758210731]
+script = ExtResource("1_u2jyq")
+
+[node name="moneymoneymonmeyoenyemoeny" type="Node2D" parent="." unique_id=1292611576]
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=286840502]
+modulate = Color(1, 1, 0.07058824, 1)
+texture_filter = 1
+position = Vector2(934, 545.9999)
+scale = Vector2(11.496328, 11.496328)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("2_0t34t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1759195396]
+z_index = 1
+texture_filter = 1
+position = Vector2(959.92035, 539.8927)
+scale = Vector2(6.000498, 6.001192)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=319440956]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1813103053]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=226581079]
+libraries/ = SubResource("AnimationLibrary_u2jyq")
+
+[node name="Timer" type="Timer" parent="." unique_id=1432289820]
+wait_time = 0.5
+autostart = true
+
+[node name="MONEY_BILL" parent="." unique_id=1835112357 instance=ExtResource("5_u2jyq")]
+position = Vector2(178, -119)
+
+[node name="Timer2" type="Timer" parent="." unique_id=1982189555]
+wait_time = 7.0
+autostart = true
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=835883267]
+layer = 49
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=1696594443]
+z_index = 769
+material = SubResource("ShaderMaterial_d7qcl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer2/ColorRect" unique_id=944410013]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_lbf5d")
+autoplay = &"fadout1"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2" unique_id=1094972388]
+visible = false
+material = SubResource("ShaderMaterial_tyrfl")
+offset_right = 612.0
+offset_bottom = 552.0
+texture = SubResource("NoiseTexture2D_58ukk")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

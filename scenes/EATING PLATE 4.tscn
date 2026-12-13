@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://3a7ybe031pfb"]
+
+[ext_resource type="Texture2D" uid="uid://5eheur330e1i" path="res://sprite/bell1.png" id="1_mip8q"]
+[ext_resource type="Texture2D" uid="uid://c3lvfrb4qjmae" path="res://sprite/bell2.png" id="2_1ihh0"]
+[ext_resource type="Script" uid="uid://csmmo0hwpm5ld" path="res://scripts/bell nterlude.gd" id="3_0w2s2"]
+[ext_resource type="AudioStream" uid="uid://dojwb8b6eeemu" path="res://audio/sfx/FINALE/freesound_community-reception-bell-14620.mp3" id="4_pgy3f"]
+[ext_resource type="Texture2D" uid="uid://dcgwmn6wag6x4" path="res://sprite/spicediaaaaaaaaaal.png" id="5_pgpab"]
+[ext_resource type="Texture2D" uid="uid://xvx3gb1liqm6" path="res://sprite/spicedal.png" id="6_ufvtj"]
+[ext_resource type="PackedScene" uid="uid://psv5ud7042b6" path="res://scenes/props/plate.tscn" id="7_nlmb3"]
+[ext_resource type="Shader" uid="uid://dwd44714i431q" path="res://extras/shaders/squiggles.gdshader" id="8_kv6rh"]
+[ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="9_wowfp"]
+[ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_6gn0t"]
+[ext_resource type="Texture2D" uid="uid://b6d1ailq2dhan" path="res://sprite/placeholder-or-random/Screenshot 2026-12-06 182148.png" id="11_vj8fg"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_dttaq"]
+frames = 2
+pause = true
+one_shot = true
+frame_0/texture = ExtResource("1_mip8q")
+frame_1/texture = ExtResource("2_1ihh0")
+frame_1/duration = 1.0
+
+[sub_resource type="Gradient" id="Gradient_e3c7n"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_np55e"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fcnqv"]
+noise = SubResource("FastNoiseLite_np55e")
+color_ramp = SubResource("Gradient_e3c7n")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3cep"]
+shader = ExtResource("8_kv6rh")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.1
+shader_parameter/fps = 6.46
+shader_parameter/noise = SubResource("NoiseTexture2D_fcnqv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e3c7n"]
+shader = ExtResource("10_6gn0t")
+shader_parameter/luminance_cutoff = 1.0
+shader_parameter/invert = true
+shader_parameter/mask_texture = ExtResource("11_vj8fg")
+shader_parameter/display_texture = ExtResource("11_vj8fg")
+
+[sub_resource type="Animation" id="Animation_h7y7e"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_qk457"]
+resource_name = "fadein"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0.16666667, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_7muh6"]
+resource_name = "fadein_2"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:material:shader_parameter/luminance_cutoff")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_np55e"]
+_data = {
+&"RESET": SubResource("Animation_h7y7e"),
+&"fadein": SubResource("Animation_qk457"),
+&"fadeout": SubResource("Animation_7muh6")
+}
+
+[node name="EATING PLATE 4" type="Node2D" unique_id=133884866]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=259600710]
+
+[node name="Button" type="Button" parent="CanvasLayer2" unique_id=411299843]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 297.99988
+offset_top = -81.00006
+offset_right = 433.99988
+offset_bottom = 54.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.347044, 5.347044)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+disabled = true
+icon = SubResource("AnimatedTexture_dttaq")
+flat = true
+script = ExtResource("3_0w2s2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="CanvasLayer2/Button" unique_id=879088450]
+stream = ExtResource("4_pgy3f")
+pitch_scale = 1.8
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2" unique_id=1353531626]
+z_index = 1
+texture_filter = 1
+offset_left = 1320.0
+offset_top = -77.00001
+offset_right = 1576.0
+offset_bottom = 179.0
+scale = Vector2(2.6074817, 2.6074817)
+texture = ExtResource("5_pgpab")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/TextureRect" unique_id=1763956508]
+z_index = -1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.00003
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -4.712389
+scale = Vector2(0.9856507, 0.9856507)
+pivot_offset = Vector2(127.07848, 126.66788)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_ufvtj")
+
+[node name="plate" parent="." unique_id=1113385458 instance=ExtResource("7_nlmb3")]
+
+[node name="CHICKEN 1" parent="plate/plate_sprite" parent_id_path=PackedInt32Array(1113385458, 333870841) index="0" unique_id=1409468592]
+material = SubResource("ShaderMaterial_s3cep")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1961392791]
+script = ExtResource("9_wowfp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642502731]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1380001218]
+material = SubResource("ShaderMaterial_e3c7n")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/ColorRect" unique_id=617401458]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_np55e")
+autoplay = &"fadeout"
+
+[connection signal="pressed" from="CanvasLayer2/Button" to="CanvasLayer2/Button" method="_on_pressed"]
+
+[editable path="plate"]

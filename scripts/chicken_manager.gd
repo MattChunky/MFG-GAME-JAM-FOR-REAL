@@ -14,7 +14,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("click"):
+	if event.is_action_pressed("click") and already_did == false:
 		if $"../plate/plate_sprite/CHICKEN 1".frame >= 10 and already_did == false:
 			already_did = true
 			$"../plate/plate_sprite/CHICKEN 1".frame = ($"../plate/plate_sprite/CHICKEN 1".frame + 1)
