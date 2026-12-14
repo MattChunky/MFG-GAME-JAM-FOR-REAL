@@ -320,7 +320,6 @@ switch_to_main_scene = true
 scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1014883994]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1069194741]
 material = SubResource("ShaderMaterial_46h64")

@@ -22,6 +22,8 @@ func _on_pressed() -> void:
 	score += 1
 	$"../../plate/plate_sprite/AnimationPlayer".play("plate_slide_out")
 	$AudioStreamPlayer2D.play()
+	if Global.current_stage_in_game == 1 and !BoilerRoom.playing:
+		BoilerRoom.play()
 	await $"../../plate/plate_sprite/AnimationPlayer".animation_finished
 	await get_tree().process_frame
 	$"../../CanvasLayer/ColorRect/AnimationPlayer".play("fadein")

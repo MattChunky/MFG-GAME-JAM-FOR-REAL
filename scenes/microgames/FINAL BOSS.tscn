@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="17_1p7o0"]
 [ext_resource type="Script" uid="uid://baxc68bok0gvt" path="res://scripts/ASDASDASDASDASD.gd" id="17_mngh5"]
 [ext_resource type="AudioStream" uid="uid://dojwb8b6eeemu" path="res://audio/sfx/FINALE/freesound_community-reception-bell-14620.mp3" id="17_o7k4a"]
+[ext_resource type="AudioStream" uid="uid://dycttidcumg5u" path="res://audio/danny_4.wav" id="19_mngh5"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w1tb8"]
 
@@ -53,7 +54,7 @@ shader_parameter/noise = SubResource("NoiseTexture2D_8e625")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cpdic"]
 shader = ExtResource("10_dfsgt")
-shader_parameter/luminance_cutoff = 1.0
+shader_parameter/luminance_cutoff = 0.0
 shader_parameter/invert = true
 shader_parameter/mask_texture = ExtResource("13_1p7o0")
 shader_parameter/display_texture = ExtResource("13_1p7o0")
@@ -230,6 +231,9 @@ script = ExtResource("17_1p7o0")
 [node name="CHICKEN 1" parent="plate/plate_sprite" parent_id_path=PackedInt32Array(1113385458, 333870841) index="0" unique_id=1409468592]
 material = SubResource("ShaderMaterial_3gngh")
 
+[node name="AudioStreamPlayer2D" parent="plate/plate_sprite/CHICKEN 1" index="0" unique_id=912508313]
+volume_db = 24.0
+
 [node name="Timer" type="Timer" parent="." unique_id=1328394528]
 wait_time = 45.0
 one_shot = true
@@ -266,7 +270,6 @@ scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=408924566]
 layer = 49
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=39830123]
 z_index = 769
@@ -310,6 +313,10 @@ texture = ExtResource("15_1p7o0")
 [node name="Timer2" type="Timer" parent="." unique_id=2810349]
 wait_time = 3.0
 script = ExtResource("17_mngh5")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=58642321]
+stream = ExtResource("19_mngh5")
+autoplay = true
 
 [connection signal="pressed" from="CanvasLayer2/Button" to="CanvasLayer2/Button" method="_on_pressed"]
 [connection signal="timeout" from="Timer" to="level timer" method="_on_timer_timeout"]

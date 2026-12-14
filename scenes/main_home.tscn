@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://dnqjxddrqi4dl" path="res://audio/sfx/FINALE/freesound_community-egg_timer-78459.mp3" id="9_do80i"]
 [ext_resource type="AudioStream" uid="uid://dovrm3a31h7wd" path="res://audio/sfx/11325622-orchestra-hit-240475.mp3" id="10_g8hqa"]
 [ext_resource type="AudioStream" uid="uid://wqje5uh3xg0p" path="res://audio/sfx/freesound_community-bicycle-wheel-spinning-49716.mp3" id="10_iyf2d"]
+[ext_resource type="PackedScene" uid="uid://c4yvebln07e5v" path="res://scenes/props/boiler_room.tscn" id="13_iyf2d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_do80i"]
 shader = ExtResource("2_7muh6")
@@ -635,5 +636,7 @@ pitch_scale = 1.45
 script = ExtResource("3_f6l66")
 switch_to_random_minigame = true
 scenes = Array[String](["res://scenes/microgames/DONT SCREAM.tscn"])
+
+[node name="BoilerRoom" parent="." unique_id=1786309981 instance=ExtResource("13_iyf2d")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

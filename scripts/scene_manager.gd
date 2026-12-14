@@ -41,7 +41,7 @@ func _on_spice_timeout() -> void:
 	#spiceometer += .01
 
 	
-	spiceometer += 0.01
+	spiceometer += 0.02
 	
 	if $spice.wait_time < 0.01:
 		$spice.wait_time = .02
@@ -81,5 +81,7 @@ func _on_actual_timer_timeout() -> void:
 	if Global.minigame_won == true:
 		Global.win_minigame()
 		Global.minigames_won +=1
+	$CanvasLayer/ColorRect/AnimationPlayer.play("fadein")
+	await $CanvasLayer/ColorRect/AnimationPlayer.animation_finished
 	get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 	

@@ -45,16 +45,23 @@ func _on_timer_timeout() -> void:
 			Global.minigame_won = true
 			Global.minigames_won +=1
 			Global.win_minigame()
-		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 		timer.stop()
+
+		$CanvasLayer/ColorRect/AnimationPlayer.play("fadein")
+		await $CanvasLayer/ColorRect/AnimationPlayer.animation_finished
+		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 		return
 	
 	var keyNode = QTE.instantiate()
+	
 	keyNode.finished.connect(_on_key_finished)
 	keyNode.keyCode = keyList[count].keyCode
 	keyNode.keyString = keyList[count].keyString
-
+	
+	
 	add_child(keyNode)
+	
+	
 	count += 1
 
 
@@ -71,4 +78,6 @@ func _process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	area_colliding = true
 	Global.minigame_won = false
+	$CanvasLayer/ColorRect/AnimationPlayer.play("fadein")
+	await $CanvasLayer/ColorRect/AnimationPlayer.animation_finished
 	get_tree().change_scene_to_file("res://scenes/main_home.tscn")

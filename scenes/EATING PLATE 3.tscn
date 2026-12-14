@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bia755dg3imy" path="res://scripts/chicken_manager.gd" id="9_t7xyt"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="10_wrgfn"]
 [ext_resource type="Texture2D" uid="uid://6wv6blquk4ps" path="res://audio/undefined - Imgur (1).png" id="11_mhv7a"]
+[ext_resource type="Texture2D" uid="uid://b7i26fo55n2qx" path="res://sprite/light_ball_512.png" id="12_d764u"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_dttaq"]
 frames = 2
@@ -115,6 +116,56 @@ _data = {
 &"fadeout": SubResource("Animation_7muh6")
 }
 
+[sub_resource type="Animation" id="Animation_x0uvh"]
+resource_name = "BLINK"
+length = 1.865
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../PointLight2D2:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.4, 0.8666667, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_tcma7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../PointLight2D2:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_unldm"]
+_data = {
+&"BLINK": SubResource("Animation_x0uvh"),
+&"RESET": SubResource("Animation_tcma7")
+}
+
 [node name="EATING PLATE 3" type="Node2D" unique_id=133884866]
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=259600710]
@@ -145,6 +196,7 @@ stream = ExtResource("4_1qdfc")
 pitch_scale = 1.8
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer2" unique_id=1353531626]
+visible = false
 z_index = 1
 texture_filter = 1
 offset_left = 1320.0
@@ -200,6 +252,62 @@ mouse_filter = 2
 root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_np55e")
 autoplay = &"fadeout"
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=866058651]
+layer = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer3" unique_id=1406170577]
+z_index = 1
+texture_filter = 1
+offset_left = 1320.0
+offset_top = -77.00001
+offset_right = 1576.0
+offset_bottom = 179.0
+scale = Vector2(2.6074817, 2.6074817)
+texture = ExtResource("5_dials")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer3/TextureRect" unique_id=1618392513]
+z_index = -1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.00003
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.5235988
+scale = Vector2(0.9856507, 0.9856507)
+pivot_offset = Vector2(127.07848, 126.66788)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_ruadu")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer3" unique_id=1635447315]
+color = Color(0.32499078, 0.21165955, 0.74349284, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer3/CanvasModulate" unique_id=1158904384]
+position = Vector2(1648, 188)
+range_layer_max = 4
+texture = ExtResource("12_d764u")
+texture_scale = 1.4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer3/CanvasModulate/PointLight2D" unique_id=919439364]
+libraries/ = SubResource("AnimationLibrary_unldm")
+autoplay = &"BLINK"
+
+[node name="PointLight2D2" type="PointLight2D" parent="CanvasLayer3/CanvasModulate" unique_id=2095893864]
+position = Vector2(1716, 91)
+energy = 2.05
+range_layer_max = 4
+texture = ExtResource("12_d764u")
+texture_scale = 0.55
 
 [connection signal="pressed" from="CanvasLayer2/Button" to="CanvasLayer2/Button" method="_on_pressed"]
 

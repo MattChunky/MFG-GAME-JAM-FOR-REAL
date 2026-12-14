@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyjhfhi3873o8"]
+
+[ext_resource type="AudioStream" uid="uid://dycttidcumg5u" path="res://audio/danny_4.wav" id="1_0rin6"]
+
+[node name="Danny4" type="AudioStreamPlayer" unique_id=246165082]
+stream = ExtResource("1_0rin6")

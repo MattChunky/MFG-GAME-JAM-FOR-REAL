@@ -206,27 +206,11 @@ tracks/0/keys = {
 "values": [1.0, 0.0]
 }
 
-[sub_resource type="Animation" id="Animation_66erx"]
-resource_name = "shing"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/TextureRect:material:shader_parameter/alpha")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.033333335, 0.46666667, 0.74, 0.96666664),
-"transitions": PackedFloat32Array(0.93303305, 1.0352651, 1.0352651, 0.73204166),
-"update": 0,
-"values": [-2.0, 2.0, 2.0, -2.0]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e3tdt"]
 _data = {
 &"RESET": SubResource("Animation_vepxd"),
 &"fadein": SubResource("Animation_ohnit"),
-&"fadeout": SubResource("Animation_4nij6"),
-&"shing": SubResource("Animation_66erx")
+&"fadeout": SubResource("Animation_4nij6")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o8nig"]
@@ -567,7 +551,6 @@ texture = SubResource("NoiseTexture2D_f025e")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=855238379]
 stream = ExtResource("19_kr0dd")
-autoplay = true
 
 [node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=884525698]
 stream = ExtResource("20_kr0dd")

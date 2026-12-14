@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlgl0q8yr1kj6"]
+
+[ext_resource type="AudioStream" uid="uid://badflpuuqo7to" path="res://audio/BiggBossNova_V1.wav" id="1_4cqd4"]
+
+[node name="BiggBossNovaV1" type="AudioStreamPlayer" unique_id=477952431]
+stream = ExtResource("1_4cqd4")

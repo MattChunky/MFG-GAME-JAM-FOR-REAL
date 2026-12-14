@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4yvebln07e5v"]
+
+[ext_resource type="AudioStream" uid="uid://iianlufh4fno" path="res://audio/boiler room.mp3" id="1_amrg5"]
+
+[node name="BoilerRoom" type="AudioStreamPlayer" unique_id=1786309981]
+stream = ExtResource("1_amrg5")
+parameters/looping = true

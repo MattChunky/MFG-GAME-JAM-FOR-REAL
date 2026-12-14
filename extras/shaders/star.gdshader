@@ -17,8 +17,8 @@ void fragment() {
 
 	uv = vec2(uv.x*a.x + uv.y*a.y, uv.x*b.x + uv.y*b.y);
 
-    float sig2 = sin(mod(TIME*shney_speed,PI))*(1.);
-    float L = (1./(2.*PI*sig2))*exp(-((pow(uv.x,2.)+pow(uv.y,2.))/(2.*sig2*shney_disperse))) + alpha;
+	float sig2 = sin(mod(TIME*shney_speed,PI))*(1.);
+	float L = (1./(2.*PI*sig2))*exp(-((pow(uv.x,2.)+pow(uv.y,2.))/(2.*sig2*shney_disperse))) + alpha;
 
 	if (uv.x > 0.0 && uv.y > 0.0) {
 

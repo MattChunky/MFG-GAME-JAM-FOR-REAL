@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://s8ms6xx5ljjl"]
 
 [ext_resource type="Shader" uid="uid://drbls4py71kuu" path="res://extras/shaders/BG.gdshader" id="1_2cvlf"]
+[ext_resource type="Script" uid="uid://b2sf4ivb6le8u" path="res://scripts/title.gd" id="1_pqsne"]
 [ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="1_qsqn0"]
 [ext_resource type="Texture2D" uid="uid://df4seetnbuikm" path="res://sprite/tjer,poeter.png" id="2_6wg6b"]
 [ext_resource type="Texture2D" uid="uid://dr5302m4s3ahq" path="res://sprite/placeholder-or-random/Screenshot 2026-12-07 182823.png" id="2_xittv"]
@@ -12,8 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://cdcup1nm6myko" path="res://sprite/placeholder-or-random/credits logo.png" id="10_xw1w6"]
 [ext_resource type="FontFile" uid="uid://dilckaqw1er0a" path="res://extras/fonts/PixelPlease-Cmcndy-25-41-0-40UT-Regular.ttf" id="11_ep5a8"]
 [ext_resource type="Script" uid="uid://cw8pgjkrv0qjv" path="res://scenes/go_to_creditgs.gd" id="11_w1tb8"]
+[ext_resource type="AudioStream" uid="uid://b3agtmujy32g8" path="res://audio/sfx/soraatwod-punch-416719.mp3" id="11_y4v6w"]
 [ext_resource type="Texture2D" uid="uid://cptea1dayn2em" path="res://sprite/EXOT logo.png" id="12_1h2cv"]
 [ext_resource type="Script" uid="uid://bdgjw5wcekb34" path="res://scenes/back_to_main.gd" id="13_w1tb8"]
+[ext_resource type="AudioStream" uid="uid://bi5k2quf6iitm" path="res://audio/maxhammarback-fire-sound-efftect-21991.mp3" id="15_gl4eu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndw78"]
 shader = ExtResource("1_2cvlf")
@@ -29,16 +32,22 @@ shader_parameter/scrolling_speed = 0.05
 shader_parameter/enable_palette_cycling = false
 shader_parameter/palette_speed = 0.115
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_votap"]
+
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w1tb8"]
+noise = SubResource("FastNoiseLite_votap")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xittv"]
 shader = ExtResource("4_kwvri")
 shader_parameter/scale = Vector2(1, 1)
 shader_parameter/strength = 0.3
-shader_parameter/fps = 3.205
+shader_parameter/fps = 3.185
 shader_parameter/noise = SubResource("NoiseTexture2D_w1tb8")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c6t2p"]
+
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ep5a8"]
+noise = SubResource("FastNoiseLite_c6t2p")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xw1w6"]
 shader = ExtResource("4_kwvri")
@@ -171,6 +180,7 @@ _data = {
 }
 
 [node name="Node2D" type="CanvasLayer" unique_id=1513072669]
+script = ExtResource("1_pqsne")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1614643254]
 z_index = -131
@@ -304,6 +314,11 @@ texture = ExtResource("4_3nyq0")
 libraries/ = SubResource("AnimationLibrary_1h2cv")
 autoplay = &"play"
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Control/Control/Button" unique_id=413501900]
+stream = ExtResource("11_y4v6w")
+volume_db = 5.807
+parameters/looping = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1790360357]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=719210677]
@@ -378,7 +393,7 @@ text = "hey im MINCEMEAT.
 
 this is a game i made for the MFG gamblers jam.
 
-made in godot, with no ai. 
+made in godot, with no ai. all art was drawn in aseprite with my mouse. i made all the music in fl studio
 
 
 
@@ -491,6 +506,11 @@ text = "back"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MaxhammarbackFireSoundEfftect21991" type="AudioStreamPlayer" parent="ColorRect" unique_id=1631979775]
+stream = ExtResource("15_gl4eu")
+volume_db = -0.19
+autoplay = true
 
 [connection signal="pressed" from="Control/Control/Button" to="Control/Control/Button" method="_on_pressed"]
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

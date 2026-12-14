@@ -17,8 +17,12 @@
 [ext_resource type="Script" uid="uid://gi2666o1tthf" path="res://scripts/switchscene.gd" id="11_vi8mm"]
 [ext_resource type="Shader" uid="uid://cmvd5p6pxgvwt" path="res://extras/shaders/main_home.gdshader" id="11_ymb2h"]
 [ext_resource type="FontFile" uid="uid://dldemi4efrepg" path="res://extras/fonts/PixelPlease-ltr-25-41-0-SQJW-Regular.ttf" id="14_f51th"]
+[ext_resource type="AudioStream" uid="uid://6taanc17lfmm" path="res://audio/sfx/denielcz-immersivecontrol-button-click-sound-463065.mp3" id="14_vjbux"]
 [ext_resource type="Texture2D" uid="uid://bl60vi531dwee" path="res://sprite/DONT-SCREAM/button2.png" id="15_0o3m3"]
+[ext_resource type="AudioStream" uid="uid://dvov2dt7oglto" path="res://audio/sfx/soundreality-bell-sound-effect-613873.mp3" id="15_fw46x"]
+[ext_resource type="AudioStream" uid="uid://b3agtmujy32g8" path="res://audio/sfx/soraatwod-punch-416719.mp3" id="15_tt7m1"]
 [ext_resource type="Texture2D" uid="uid://5baknappi48p" path="res://sprite/DONT-SCREAM/button1.png" id="16_m2rag"]
+[ext_resource type="AudioStream" uid="uid://dbj2kppbljcf2" path="res://audio/dragon-studio-tv-static-323620 (1).mp3" id="17_h103t"]
 [ext_resource type="Texture2D" uid="uid://dwhoiafwh6r2s" path="res://sprite/DONT-SCREAM/progress bar-poutlines.png" id="18_qwpse"]
 [ext_resource type="Script" uid="uid://c8ka6ijmgcssg" path="res://scripts/progress_bar.gd" id="19_0o3m3"]
 [ext_resource type="Texture2D" uid="uid://dmmlrcswyus1x" path="res://sprite/DONT-SCREAM/progress bar-fill.png" id="20_m2rag"]
@@ -228,6 +232,23 @@ flat = true
 script = ExtResource("10_ryd08")
 metadata/_edit_use_anchors_ = true
 
+[node name="DenielczImmersivecontrolButtonClickSound463065" type="AudioStreamPlayer" parent="CanvasModulate" unique_id=114871775]
+stream = ExtResource("14_vjbux")
+volume_db = 11.167
+
+[node name="SoundrealityBellSoundEffect613873" type="AudioStreamPlayer" parent="CanvasModulate" unique_id=374604022]
+stream = ExtResource("15_fw46x")
+
+[node name="SoraatwodPunch416719" type="AudioStreamPlayer" parent="CanvasModulate" unique_id=1239576561]
+stream = ExtResource("15_tt7m1")
+volume_db = -61.864
+
+[node name="DragonStudioTvStatic323620(1)" type="AudioStreamPlayer" parent="CanvasModulate" unique_id=49317001]
+stream = ExtResource("17_h103t")
+volume_db = -17.15
+pitch_scale = 1.66
+autoplay = true
+
 [node name="light" type="PointLight2D" parent="CanvasModulate" unique_id=975093195]
 position = Vector2(113, 633)
 scale = Vector2(-0.23859455, -0.23859455)
@@ -423,6 +444,9 @@ offset_bottom = 1054.4573
 scale = Vector2(1, 1)
 texture = ExtResource("23_m2rag")
 
+[node name="actual_timer" parent="CanvasLayer2/Timer" index="1" unique_id=362177606]
+wait_time = 7.0
+
 [node name="PanelContainer" parent="CanvasLayer2/Timer" index="2" unique_id=455163793]
 offset_left = 393.08438
 offset_top = 444.2447
@@ -432,6 +456,30 @@ scale = Vector2(1.0031594, 1.0420519)
 
 [node name="TimerChunk" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="0" unique_id=1378537745]
 modulate = Color(1, 1, 1, 1)
+
+[node name="TimerChunk8" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="7" unique_id=1141914253]
+visible = false
+
+[node name="TimerChunk9" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="8" unique_id=1354028696]
+visible = false
+
+[node name="TimerChunk10" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="9" unique_id=1253321984]
+visible = false
+
+[node name="TimerChunk11" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="10" unique_id=2061087262]
+visible = false
+
+[node name="TimerChunk12" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="11" unique_id=1311045237]
+visible = false
+
+[node name="TimerChunk13" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="12" unique_id=235058302]
+visible = false
+
+[node name="TimerChunk14" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="13" unique_id=2064270417]
+visible = false
+
+[node name="TimerChunk15" parent="CanvasLayer2/Timer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(1891717364, 1551810911) index="14" unique_id=1961358838]
+visible = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer2" unique_id=352968669]
 clip_children = 2
@@ -471,7 +519,6 @@ texture = ExtResource("24_vjbux")
 stretch_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2026388322]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1911387115]
 material = SubResource("ShaderMaterial_ymb2h")
@@ -494,6 +541,7 @@ switch_to_main_scene = true
 [connection signal="button_down" from="CanvasModulate/button" to="." method="_on_button_button_down"]
 [connection signal="button_up" from="CanvasModulate/button" to="." method="_on_button_button_up"]
 [connection signal="pressed" from="CanvasModulate/button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasModulate/button" to="CanvasModulate/button" method="_on_pressed"]
 [connection signal="timeout" from="spice" to="." method="_on_spice_timeout"]
 [connection signal="timeout" from="CanvasLayer2/Timer/actual_timer" to="." method="_on_actual_timer_timeout"]
 

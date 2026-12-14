@@ -19,6 +19,7 @@ func _input(event: InputEvent) -> void:
 			already_did = true
 			$"../plate/plate_sprite/CHICKEN 1".frame = ($"../plate/plate_sprite/CHICKEN 1".frame + 1)
 			plate_empty = true
+			BiggBossNovaV1.stop()
 			_ready_for_labelle()
 			
 		else:

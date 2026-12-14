@@ -15,7 +15,10 @@ func _on_actual_timer_timeout() -> void:
 	if $peppers.get_child_count() < 1:
 		Global.minigame_won = true
 		Global.win_minigame()
+		$CanvasLayer/ColorRect/AnimationPlayer.play("fadein")
+		await $CanvasLayer/ColorRect/AnimationPlayer.animation_finished
 		get_tree().change_scene_to_file("res://scenes/main_home.tscn")
 	else:
 		Global.minigame_won = false
+		await $CanvasLayer/ColorRect/AnimationPlayer.animation_finished
 		get_tree().change_scene_to_file("res://scenes/main_home.tscn")

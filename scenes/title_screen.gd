@@ -13,6 +13,8 @@ func _process(delta: float) -> void:
 
 func _on_pressed() -> void:
 	if areadydid == false:
+		$AudioStreamPlayer2D.play()
+
 		areadydid = true
 		$"../../../CanvasLayer/AnimationPlayer".play("fade_in")
 		await $"../../../CanvasLayer/AnimationPlayer".animation_finished
@@ -20,4 +22,4 @@ func _on_pressed() -> void:
 
 
 func _on_button_pressed() -> void:
-	pass # Replace with function body.
+	pass
