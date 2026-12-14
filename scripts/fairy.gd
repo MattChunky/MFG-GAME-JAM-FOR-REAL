@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 		print("chill guy")
 		return
 	velocity.y += fall_speed * delta
-	if Input.is_action_just_pressed("flap"):
+	if Input.is_action_just_pressed("click"):
 		velocity.y = flap_force
 	rotation = clamp(velocity.y * 0.0015, -0.5, 0.2)
 	move_and_slide()
